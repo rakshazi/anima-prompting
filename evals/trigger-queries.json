@@ -1,0 +1,126 @@
+[
+  {
+    "query": "write an anima prompt for a girl in a white dress on a rainy city street",
+    "should_trigger": true
+  },
+  {
+    "query": "what score tags should I put in an anima prompt, and does score_7 help?",
+    "should_trigger": true
+  },
+  {
+    "query": "how do I use @artist tags in anima, and why does a bare name do nothing?",
+    "should_trigger": true
+  },
+  {
+    "query": "make a two-girl anima scene, left one short silver hair, right one long black hair",
+    "should_trigger": true
+  },
+  {
+    "query": "three girls in a park, anima, keep each outfit on the right girl",
+    "should_trigger": true
+  },
+  {
+    "query": "give me a 4koma prompt for anima about a girl who finds a cat",
+    "should_trigger": true
+  },
+  {
+    "query": "anima character design sheet with front, side and back views",
+    "should_trigger": true
+  },
+  {
+    "query": "my anima lora does nothing at 0.8, the frame looks the same as without it",
+    "should_trigger": true
+  },
+  {
+    "query": "render this anima prompt on comfyui and send me the webp",
+    "should_trigger": true
+  },
+  {
+    "query": "why does the background keep coming back empty on my prompts?",
+    "should_trigger": true
+  },
+  {
+    "query": "is it long_hair or long hair in a booru prompt?",
+    "should_trigger": true
+  },
+  {
+    "query": "batch ten prompts across seeds and make me a contact sheet",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to install ComfyUI and render Anima for the first time",
+    "should_trigger": true
+  },
+  {
+    "query": "an explicit Anima scene with a cat girl, cowgirl position",
+    "should_trigger": true
+  },
+  {
+    "query": "edit this anime frame, keep the pose and change her hair to black",
+    "should_trigger": true
+  },
+  {
+    "query": "keep this character consistent across four frames",
+    "should_trigger": true
+  },
+  {
+    "query": "why is the background a white void behind my character?",
+    "should_trigger": true
+  },
+  {
+    "query": "make a four-panel comic about a girl who finds a cat",
+    "should_trigger": true
+  },
+  {
+    "query": "write a krea 2 photoreal prompt for a glass bottle on concrete",
+    "should_trigger": false
+  },
+  {
+    "query": "write me an sdxl prompt for a realistic portrait of a man",
+    "should_trigger": false
+  },
+  {
+    "query": "midjourney prompt for a cinematic portrait, soft window light",
+    "should_trigger": false
+  },
+  {
+    "query": "download a wan 2.2 video lora and wire it into my workflow",
+    "should_trigger": false
+  },
+  {
+    "query": "edit this product photo in Photoshop and remove the background",
+    "should_trigger": false
+  },
+  {
+    "query": "how much does anima cost per month on civitai?",
+    "should_trigger": false
+  },
+  {
+    "query": "write alt text for this product photo, screen reader friendly",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the colour cast in this raw file in darktable",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize this article about studio lighting",
+    "should_trigger": false
+  },
+  {
+    "query": "build me a flux workflow for image editing and inpainting",
+    "should_trigger": false
+  },
+  {
+    "query": "write a Pony score_9 booru prompt for 1girl",
+    "should_trigger": false
+  },
+  {
+    "query": "what does score_9 do in Illustrious?",
+    "should_trigger": false
+  },
+  {
+    "query": "inpaint this photo of my living room to remove a chair",
+    "should_trigger": false
+  }
+]

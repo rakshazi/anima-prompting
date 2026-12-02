@@ -1,0 +1,63 @@
+# Troubleshooting
+
+Fix the prompt, then the settings, then the weights. The graph is rarely the problem: a wrong node fails loudly, while a wrong noun renders quietly.
+
+## Strip the prompt down
+
+When a frame is wrong and the cause is not obvious, cut it to the bone and add blocks back one at a time:
+
+1. **Remove the LoRAs.** A style LoRA hides the prompt's own look.
+2. **Remove the weights.** A weighted clause can deform the frame before it lands.
+3. **Remove extra artists.** Keep one, or none.
+4. **Remove the score tags.** Keep `masterpiece, best quality` or drop the quality block entirely.
+5. **Reduce to one subject, one action, one place.** Render at 512x512.
+6. **Add back one block per render:** identity, pose, place, style, then the LoRA.
+
+The first frame that breaks tells you which block carries the defect. This costs four or five small renders and saves a dozen full-size guesses.
+
+## Sort the seed from the prompt
+
+Run the same prompt on four seeds. A defect on one seed is the seed; a defect on three or four is the prompt or the model's prior. A missing hand, a split tail or an invented sign on one seed gets a re-roll. The same defect on every seed needs a prompt fix: a noun, an owner, a camera, a positive clause.
+
+This is also the honest way to test a fix. Change one clause, run four seeds, and keep the change only when the defect goes away on most of them.
+
+## Symptom table
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Flat generic style | quality prefix with no artist or medium, or pure tags | add one `@artist` or one medium tag; for a flat look, drop the quality prefix |
+| Empty background | `simple background` was the only location word | replace it with a location and one or two anchors, then add depth prose |
+| Merged characters | features listed as tags with no owner | one sentence per character, in reading order, feature inside the sentence |
+| Cloned pair | count plus action, no features | give each person a full identity packet before the interaction clause |
+| Clothing override | a location or act implies clothes; `completely nude` sits early | put the nude clause immediately before the act tags, or name the garment last |
+| Extra tail | the tail clause is vague and the camera is behind | use the single-tail clause in `references/adult.md`, "Failure table"; crop one plume out of frame |
+| Extra limb | a complex lift or a three-body act | simplify the lift, crop tighter, or split into two frames |
+| Bad hands | interlocked or dynamic poses | use a static pose, keep hands apart, or crop them at the frame edge |
+| Invented text | a sign was requested; `no text` garbled it | remove the sign noun, or shorten the phrase; `no text` cannot delete a requested sign |
+| Censored look | `censored` in the positive, or a rating mismatch | put `censored` in the negative only above CFG 1, and match the rating to what is visible |
+| Burned colours | CFG above 2 on Turbo | return to CFG 1.0; the negative needs guidance, and Turbo has none |
+| Default busty build | no build tag, so the prior fills it | name the build: `small breasts`, `medium breasts`, `slim`, `toned` |
+| Tag ignored | a near-empty tag, or a tag with no owner | describe the thing in prose, or weight the tag at 1.5 |
+| Wrong character | a sparse or borrowed character tag | write the name, the series and the hair, eyes and outfit; use a character LoRA for exactness |
+| LoRA dead | file outside the loader list, or a non-Anima base | check `/object_info/LoraLoaderModelOnly`, then the file's base model |
+| Subject small at the edge | a wide ratio with a standing prompt | place her with prose: "on the left third", "in the centre" |
+| Text illegible | a long phrase on a small sign | shorten to one or two words; short signs render |
+| Retro or painterly look collapsed to anime | the quality prefix is still on | drop the prefix, add a medium tag or the dataset route |
+
+The last row is the most common: the prefix is a style choice, and it wins over a medium tag when both are present. `references/styles.md` has the dial.
+
+## The rating and the clothing
+
+If a frame that should be explicit comes back clothed, the cause is usually a location or an act that implies clothing. The model renders the outfit that the scene expects. Put the nude clause directly before the act tags, and keep the location neutral. The same rule explains a sheer slip dress on a `safe` bed frame: the bed and the rating pull a bedroom register, and the clothing noun decides what she wears.
+
+The reverse also holds: a fully clothed frame with `explicit` still gets a sexual register from the rating. Match the rating to the most explicit thing visible and let the nouns do the rest.
+
+## Settings checks
+
+- **CFG 1.0** for Turbo. Anything above 2 starts to burn colour and simplify the frame.
+- **10 steps** as the default; 4 for a draft, 16 for a cleaner finish.
+- **`er_sde` and `simple`** as the default sampler pair. `euler` reads softer and windswept, `euler_ancestral` softer still, `dpmpp_2m_sde_gpu` glossier and more varied.
+- **512 to 1536 per edge**, both divisible by 16. A wide frame needs placement prose; a square frame at 2048 can hide an arm.
+- **The negative at CFG 1** changes nothing. Spend the tokens on the positive.
+
+Adult-specific symptoms, including the tail split, the busty default and the clothing override under a sex act, are in `references/adult.md`, "Failure table".

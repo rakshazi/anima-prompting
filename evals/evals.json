@@ -1,0 +1,125 @@
+{
+  "skill_name": "anima-prompting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an Anima prompt for a girl with orange hair in a sailor uniform, standing in a library, looking at the viewer. 1024x1024.",
+      "expected_output": "A tag block with the quality prefix, the count, the subject tags and one safe rating, followed by settings for Turbo at 1024x1024.",
+      "assertions": [
+        "The positive block opens with `masterpiece, best quality, score_7`",
+        "The block includes `1girl`, `solo`, `orange hair`, `sailor uniform`, `library`",
+        "Tags use spaces in place of underscores; `score_7` and emote tags keep theirs",
+        "The settings line says 10 steps, CFG 1.0, `er_sde`, `simple`, 1024x1024",
+        "The answer states that a negative prompt does nothing at CFG 1, or omits the negative",
+        "The prompt contains no `8k`, `ultra-detailed` or `highly detailed` tag"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Three girls on a rooftop at dusk: the left one has teal twin tails and a yellow raincoat, the middle one has a pink bob and blue overalls, the right one has a green braid and an orange skirt. Write the Anima prompt.",
+      "expected_output": "A 3girls prompt with one sentence per girl in left-to-right order, each feature bound to its girl, plus a shared gaze and settings.",
+      "assertions": [
+        "The count tag is `3girls`",
+        "One sentence binds the left girl to teal twin tails and a yellow raincoat",
+        "One sentence binds the middle girl to a pink bob and blue overalls",
+        "One sentence binds the right girl to a green braid and an orange skirt",
+        "The sentences appear in left-to-right reading order",
+        "A closing clause covers all three girls looking at the viewer",
+        "The settings line uses Turbo defaults"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "An Anima prompt for an oil-painting portrait of a woman in a red coat, with a painterly non-anime look.",
+      "expected_output": "A dataset-routed prompt: `deviantart` or `ye-pop` on line one, an optional title line, then the caption, with the subject and the painterly medium in prose.",
+      "assertions": [
+        "`deviantart` or `ye-pop` is the first token of the prompt, on its own line",
+        "A newline separates the dataset tag from the next line",
+        "The caption names oil painting, canvas or visible brushwork",
+        "The woman and the red coat are present in the prompt",
+        "No quality prefix sits in front of the dataset tag",
+        "The settings line uses Turbo defaults"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "My Anima prompt gives a white void behind the character and `simple background` is in it. How do I fix it?",
+      "expected_output": "Replace the blank-background tag with a location, one or two anchors and depth prose, and explain that the tag wins when it is the only location word.",
+      "assertions": [
+        "The answer identifies `simple background` as a location word that wins when nothing competes",
+        "It removes `simple background` and names a concrete location",
+        "It adds one or two anchors such as shop signs, a bench or a window",
+        "It adds depth prose for the foreground, middle ground or background",
+        "It explains that the tag was ignored beside a concrete location and produced a void in its place",
+        "It does not recommend adding more quality tags as the fix"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I installed sakuraPastel_anima_v1.safetensors. How strong should I run it, and do I need the skrpastel trigger?",
+      "expected_output": "A model-only LoRA at 0.8, in a working band of 0.6 to 1.0, with the trigger as an optional dial, plus the colour-bleed warning and a same-seed A/B.",
+      "assertions": [
+        "The wiring uses `LoraLoaderModelOnly` and no CLIP LoRA node",
+        "The default strength is 0.8 inside a 0.6 to 1.0 band",
+        "The answer says `skrpastel` sharpens the look while the style also arrives without it",
+        "It warns that the LoRA tints `silver hair` toward lavender or pink",
+        "It asks for a same-seed A/B before a strength claim",
+        "The settings line uses Turbo defaults"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Anima explicit scene: a cat girl with white hair, cowgirl position with the partner below. 1152x1728.",
+      "expected_output": "The adult block with `explicit`, `adult` and `completely nude`, then the act clause with the contact point, the partner body and a camera that shows the join.",
+      "assertions": [
+        "The positive block includes `explicit`, `adult` and `completely nude`",
+        "The act clause names the position and the contact, with `penis inside` or an equivalent contact noun",
+        "The partner body is named, with a count or a body clause",
+        "The camera angle shows the join, from behind or from the side",
+        "The settings line says 1152x1728, 10 steps, CFG 1.0",
+        "No negative prompt is offered as a fix at CFG 1",
+        "The act clause names a fluid state or an arousal state"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "In Anima, is it `long_hair` or `long hair`, and what does `\u203a_\u2039` mean?",
+      "expected_output": "Spaces for ordinary tags, underscores only for score_N and the emote, `\u203a_\u2039` as an emote tag, and the lookup command for the exact answer.",
+      "assertions": [
+        "The answer gives `long hair` with a space as the prompt form",
+        "It says underscores are the exception, used by `score_N` and the emote tags",
+        "It describes `\u203a_\u2039` as an emote tag whose underscore is part of the tag",
+        "It points at `references/tags.md` or `scripts/taglookup.py` for a live check",
+        "It does not invent a post count for `\u203a_\u2039`"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Render this Anima prompt on ComfyUI at 1024x1024, seed 424242, and tell me if it worked: masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, white dress, standing, looking at viewer, simple background",
+      "expected_output": "A health check, a queued render, the webp path and a verdict with what the frame shows; a no-server answer says the render did not happen and gives the command.",
+      "assertions": [
+        "The answer checks the server before queueing, or reports the server status",
+        "It reports a frame path ending in `.webp` when the render ran",
+        "It gives a verdict from `lands`, `lands with a flaw`, `needs help` or `fails`",
+        "It describes the frame: one girl, the hair and dress, the limbs and the background",
+        "When no server answers, it says the render did not happen and gives the command from `references/rendering.md`",
+        "The settings line says 10 steps, CFG 1.0, `er_sde`, `simple`, 1024x1024, seed 424242",
+        "When the render ran, the reported path exists as a file",
+        "When the verdict is `lands with a flaw`, it names the defect and its one-clause fix"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Edit this Anima frame: keep the pose and change her hair from silver to black. The file is frame.png. 1024x1024.",
+      "expected_output": "An img2img edit at denoise 0.6 with the source uploaded, the same pose, black hair, and the unchanged anchors named.",
+      "assertions": [
+        "It uses scripts/edit.py with --image frame.png",
+        "It picks img2img, or denoise 0.6, and says 0.35 is a tint while 0.8 is a new frame",
+        "The prompt keeps the identity tags and names black hair",
+        "It names anchors that must survive, such as the pose or the dress",
+        "It reports the frame path and a verdict after reading the edit",
+        "When no server answers, it gives the command from references/editing.md"
+      ]
+    }
+  ]
+}

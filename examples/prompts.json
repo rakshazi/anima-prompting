@@ -1,0 +1,33 @@
+[
+  {
+    "pair": "two-girls",
+    "generic": "masterpiece, best quality, score_7, safe, 2girls, silver hair, black hair, white dress, red dress, standing in a park, looking at viewer",
+    "skill": "masterpiece, best quality, score_7, safe, 2girls, standing in a park. The girl on the left has short silver hair and a white dress. The girl on the right has long black hair and a red dress. Both look at the viewer."
+  },
+  {
+    "pair": "artist",
+    "generic": "masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, white dress, upper body, looking at viewer, simple background, wlop",
+    "skill": "masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, white dress, upper body, looking at viewer, simple background, @wlop"
+  },
+  {
+    "pair": "4koma",
+    "generic": "masterpiece, best quality, score_7, safe, 4koma, comic, four panels, 1girl, solo, silver hair, blue eyes, white dress",
+    "skill": "4koma, comic, four panels, 1girl, solo, silver hair, blue eyes, white dress. Panel 1: she stands in a park. Panel 2: she sits on a bench. Panel 3: she looks at the viewer. Panel 4: she smiles."
+  },
+  {
+    "pair": "character-sheet",
+    "generic": "masterpiece, best quality, score_7, safe, character design sheet, 1girl, solo, silver hair, blue eyes, white dress",
+    "skill": "character design sheet, front view, side view, back view, expression sheet, multiple views of the same character, 1girl, silver hair, blue eyes, white dress, simple background"
+  },
+  {
+    "pair": "background",
+    "generic": "masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, white dress, standing, looking at viewer, simple background",
+    "skill": "masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, white dress, standing, city street, looking at viewer, A silver-haired girl stands in the foreground of a busy city street. Shop signs and wet pavement fill the middle ground, and tall buildings fade into the distance behind her."
+  },
+  {
+    "pair": "lora",
+    "generic": "masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, white dress, standing, looking at viewer, simple background",
+    "skill": "skrpastel, masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, white dress, standing, looking at viewer, simple background",
+    "loras": ["sakuraPastel_anima_v1.safetensors:0.8"]
+  }
+]

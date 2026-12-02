@@ -1,0 +1,20 @@
+[
+  {
+    "name": "park-two",
+    "prompt": "masterpiece, best quality, score_7, safe, 2girls, standing in a park. The girl on the left has short silver hair and a white dress. The girl on the right has long black hair and a red dress. Both look at the viewer.",
+    "seed": 424242,
+    "size": "1024x1024"
+  },
+  {
+    "name": "city-street",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, white dress, standing, city street, looking at viewer, A silver-haired girl stands in the foreground of a busy city street. Shop signs and wet pavement fill the middle ground, and tall buildings fade into the distance behind her.",
+    "seed": 424242,
+    "size": "1024x1024"
+  },
+  {
+    "name": "4koma",
+    "prompt": "masterpiece, best quality, score_7, safe, 4koma, comic, four panels, 1girl, solo, silver hair, blue eyes, white dress. Panel 1: she stands in a park. Panel 2: she sits on a bench. Panel 3: she looks at the viewer. Panel 4: she smiles.",
+    "seed": 424242,
+    "size": "1024x1024"
+  }
+]

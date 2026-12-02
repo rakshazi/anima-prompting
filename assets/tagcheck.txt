@@ -1,0 +1,410 @@
+1girl	count and solo	1girl	8739127	general
+1boy	count and solo	1boy	2227811	general
+1other	count and solo	1other	137070	general
+2girls	count and solo	2girls	1497476	general
+2boys	count and solo	2boys	493791	general
+3girls	count and solo	3girls	339403	general
+multiple girls	count and solo	multiple girls	2194615	general
+solo	count and solo	solo	7327989	general
+solo focus	count and solo	solo focus	526561	general
+very short hair	hair length	very short hair	41453	general
+short hair	hair length	short hair	3246346	general
+medium hair	hair length	medium hair	676738	general
+long hair	hair length	long hair	6466076	general
+very long hair	hair length	very long hair	1475697	general
+absurdly long hair	hair length	absurdly long hair	30942	general
+hair up	hair length	hair up	17013	general
+hair down	hair length	hair down	45731	general
+twintails	hair style	twintails	1278059	general
+low twintails	hair style	low twintails	170709	general
+short twintails	hair style	short twintails	89846	general
+ponytail	hair style	ponytail	1001266	general
+high ponytail	hair style	high ponytail	135429	general
+side ponytail	hair style	side ponytail	242461	general
+braid	hair style	braid	965279	general
+single braid	hair style	single braid	190284	general
+twin braids	hair style	twin braids	257927	general
+french braid	hair style	french braid	0	general
+hime cut	hair style	hime cut	32903	general
+bob cut	hair style	bob cut	144963	general
+blunt bangs	hair style	blunt bangs	447013	general
+parted bangs	hair style	parted bangs	325178	general
+swept bangs	hair style	swept bangs	168127	general
+hair between eyes	hair style	hair between eyes	1870620	general
+ahoge	hair style	ahoge	1016853	general
+hair bun	hair style	hair bun	389679	general
+double bun	hair style	double bun	186368	general
+half updo	hair style	half updo	62403	general
+hair intakes	hair style	hair intakes	289410	general
+sidelocks	hair style	sidelocks	981571	general
+drill hair	hair style	drill hair	137249	general
+curly hair	hair style	curly hair	49226	general
+wavy hair	hair style	wavy hair	155786	general
+straight hair	hair style	straight hair	106626	general
+messy hair	hair style	messy hair	95870	general
+floating hair	hair style	floating hair	202574	general
+wet hair	hair style	wet hair	21113	general
+multicolored hair	hair style	multicolored hair	1256882	general
+gradient hair	hair style	gradient hair	235536	general
+streaked hair	hair style	streaked hair	465874	general
+two-tone hair	hair style	two-tone hair	422373	general
+black hair	hair color	black hair	2292813	general
+brown hair	hair color	brown hair	2167243	general
+blonde hair	hair color	blonde hair	2261463	general
+silver hair	hair color	silver hair	0	general
+grey hair	hair color	grey hair	1073991	general
+white hair	hair color	white hair	1093963	general
+red hair	hair color	red hair	765039	general
+pink hair	hair color	pink hair	1110453	general
+purple hair	hair color	purple hair	950848	general
+blue hair	hair color	blue hair	1247690	general
+green hair	hair color	green hair	618902	general
+orange hair	hair color	orange hair	366932	general
+aqua hair	hair color	aqua hair	187067	general
+platinum blonde hair	hair color	platinum blonde hair	0	general
+ash blonde hair	hair color	MISS
+light brown hair	hair color	light brown hair	0	general
+dark blue hair	hair color	dark blue hair	0	general
+blue eyes	eyes	blue eyes	2565069	general
+red eyes	eyes	red eyes	1843677	general
+green eyes	eyes	green eyes	1243862	general
+brown eyes	eyes	brown eyes	1124118	general
+grey eyes	eyes	grey eyes	303881	general
+purple eyes	eyes	purple eyes	1253677	general
+yellow eyes	eyes	yellow eyes	1070526	general
+pink eyes	eyes	pink eyes	451558	general
+orange eyes	eyes	orange eyes	268351	general
+aqua eyes	eyes	aqua eyes	265148	general
+black eyes	eyes	black eyes	355843	general
+heterochromia	eyes	heterochromia	181853	general
+multicolored eyes	eyes	multicolored eyes	70601	general
+gradient eyes	eyes	gradient eyes	14198	general
+closed eyes	eyes	closed eyes	1104335	general
+one eye closed	eyes	one eye closed	646002	general
+half-closed eyes	eyes	half-closed eyes	151425	general
+wide-eyed	eyes	wide-eyed	56232	general
+tareme	eyes	tareme	60127	general
+tsurime	eyes	tsurime	68185	general
+eyelashes	eyes	eyelashes	277954	general
+long eyelashes	eyes	long eyelashes	13339	general
+makeup	eyes	makeup	198511	general
+eyeshadow	eyes	eyeshadow	76764	general
+eyeliner	eyes	eyeliner	48637	general
+blush	eyes	blush	4260433	general
+freckles	eyes	freckles	67480	general
+mole under eye	eyes	mole under eye	260884	general
+smile	face and expression	smile	4342999	general
+grin	face and expression	grin	374096	general
+open mouth	face and expression	open mouth	3664807	general
+closed mouth	face and expression	closed mouth	2077011	general
+parted lips	face and expression	parted lips	777184	general
+fang	face and expression	fang	472982	general
+skin fang	face and expression	skin fang	111112	general
+teeth	face and expression	teeth	807905	general
+tongue	face and expression	tongue	579968	general
+tongue out	face and expression	tongue out	440418	general
+pout	face and expression	pout	40037	general
+frown	face and expression	frown	159625	general
+sad	face and expression	sad	18755	general
+crying	face and expression	crying	120259	general
+tears	face and expression	tears	302710	general
+sweatdrop	face and expression	sweatdrop	341895	general
+angry	face and expression	angry	64878	general
+embarrassed	face and expression	embarrassed	148765	general
+surprised	face and expression	surprised	77118	general
+expressionless	face and expression	expressionless	189044	general
+serious	face and expression	serious	41323	general
+looking at viewer	face and expression	looking at viewer	5138749	general
+looking away	face and expression	looking away	30614	general
+looking back	face and expression	looking back	376382	general
+looking up	face and expression	looking up	104413	general
+looking down	face and expression	looking down	145374	general
+looking to the side	face and expression	looking to the side	295507	general
+looking afar	face and expression	looking afar	30226	general
+wink	face and expression	wink	0	general
+heart-shaped pupils	face and expression	heart-shaped pupils	125230	general
+:d	face and expression	:d	882337	general
+;d	face and expression	;d	98357	general
+^_^	face and expression	^_^	162532	general
+>_<	face and expression	>_<	98410	general
+›_‹	face and expression	MISS
+slim	body	slim	0	general
+toned	body	toned	63644	general
+muscular	body	muscular	207035	general
+abs	body	abs	141504	general
+thick thighs	body	thick thighs	168895	general
+wide hips	body	wide hips	61358	general
+large breasts	body	large breasts	2353864	general
+medium breasts	body	medium breasts	1257535	general
+small breasts	body	small breasts	750307	general
+flat chest	body	flat chest	244295	general
+huge breasts	body	huge breasts	347958	general
+hyper breasts	body	hyper breasts	0	general
+cleavage	body	cleavage	1479320	general
+underboob	body	underboob	131726	general
+sideboob	body	sideboob	162763	general
+navel	body	navel	1666777	general
+collarbone	body	collarbone	1145452	general
+bare shoulders	body	bare shoulders	1453979	general
+bare arms	body	bare arms	197808	general
+bare legs	body	bare legs	185832	general
+bare feet	body	bare feet	0	general
+feet	body	feet	283153	general
+toes	body	toes	248785	general
+soles	body	soles	155350	general
+hands	body	hands	0	general
+fingernails	body	fingernails	287379	general
+painted nails	body	painted nails	0	general
+long legs	body	long legs	26912	general
+shirt	clothing	shirt	3093073	general
+white shirt	clothing	white shirt	1493556	general
+t-shirt	clothing	t-shirt	105282	general
+white t-shirt	clothing	white t-shirt	0	general
+blouse	clothing	blouse	50659	general
+white blouse	clothing	white blouse	0	general
+sleeveless shirt	clothing	sleeveless shirt	239620	general
+tank top	clothing	tank top	129285	general
+camisole	clothing	camisole	71211	general
+crop top	clothing	crop top	296913	general
+sweater	clothing	sweater	321046	general
+hoodie	clothing	hoodie	207689	general
+jacket	clothing	jacket	1566582	general
+cardigan	clothing	cardigan	135951	general
+coat	clothing	coat	400560	general
+blazer	clothing	blazer	102152	general
+school uniform	clothing	school uniform	1100309	general
+serafuku	clothing	serafuku	403910	general
+sailor collar	clothing	sailor collar	431916	general
+dress	clothing	dress	2043434	general
+white dress	clothing	white dress	478425	general
+sundress	clothing	sundress	25320	general
+evening gown	clothing	evening gown	7377	general
+wedding dress	clothing	wedding dress	31960	general
+kimono	clothing	kimono	355438	general
+yukata	clothing	yukata	33152	general
+maid outfit	clothing	maid outfit	0	general
+nurse	clothing	nurse	23975	general
+bikini	clothing	bikini	725937	general
+swimsuit	clothing	swimsuit	953712	general
+one-piece swimsuit	clothing	one-piece swimsuit	195437	general
+leotard	clothing	leotard	331356	general
+bodysuit	clothing	bodysuit	191503	general
+latex	clothing	latex	20533	general
+corset	clothing	corset	70637	general
+lingerie	clothing	lingerie	69223	general
+bra	clothing	bra	287285	general
+panties	clothing	panties	843756	general
+pantyhose	clothing	pantyhose	764304	general
+thighhighs	clothing	thighhighs	1584278	general
+stockings	clothing	stockings	0	general
+garter straps	clothing	garter straps	117064	general
+socks	clothing	socks	603325	general
+white socks	clothing	white socks	236185	general
+shoes	clothing	shoes	894989	general
+boots	clothing	boots	730318	general
+sandals	clothing	sandals	158275	general
+high heels	clothing	high heels	308203	general
+barefoot	clothing	barefoot	520150	general
+ribbon	accessories	ribbon	1507338	general
+hair ribbon	accessories	hair ribbon	818203	general
+bow	accessories	bow	1806880	general
+choker	accessories	choker	647492	general
+necklace	accessories	necklace	395863	general
+earrings	accessories	earrings	896343	general
+gloves	accessories	gloves	2015844	general
+white gloves	accessories	white gloves	461533	general
+hat	accessories	hat	1762870	general
+beret	accessories	beret	156958	general
+witch hat	accessories	witch hat	142379	general
+santa hat	accessories	santa hat	49558	general
+glasses	accessories	glasses	523633	general
+sunglasses	accessories	sunglasses	155039	general
+mask	accessories	mask	210282	general
+scarf	accessories	scarf	292369	general
+belt	accessories	belt	536114	general
+bag	accessories	bag	343414	general
+backpack	accessories	backpack	103998	general
+umbrella	accessories	umbrella	124538	general
+hairclip	accessories	hairclip	533813	general
+standing	poses	standing	1386479	general
+sitting	poses	sitting	1363066	general
+kneeling	poses	kneeling	162404	general
+squatting	poses	squatting	144214	general
+lying	poses	lying	648216	general
+on back	poses	on back	372600	general
+on stomach	poses	on stomach	96010	general
+on side	poses	on side	129367	general
+all fours	poses	all fours	83927	general
+crossed legs	poses	crossed legs	110814	general
+legs crossed	poses	legs crossed	0	general
+arms up	poses	arms up	273496	general
+arms behind back	poses	arms behind back	130336	general
+arms behind head	poses	arms behind head	75579	general
+hand on own hip	poses	hand on own hip	240027	general
+hands on hips	poses	hands on hips	0	general
+hand on own chest	poses	hand on own chest	93351	general
+hand up	poses	hand up	588665	general
+waving	poses	waving	42541	general
+pointing	poses	pointing	97948	general
+holding	poses	holding	2316282	general
+holding hands	poses	holding hands	152171	general
+walking	poses	walking	56855	general
+running	poses	running	46886	general
+jumping	poses	jumping	33218	general
+leaning forward	poses	leaning forward	169692	general
+stretching	poses	stretching	24833	general
+yawning	poses	yawning	15044	general
+sleeping	poses	sleeping	104758	general
+eating	poses	eating	119898	general
+drinking	poses	drinking	27762	general
+reading	poses	reading	24665	general
+sitting on bed	poses	sitting on bed	0	general
+sitting on chair	poses	sitting on chair	0	general
+straddling	poses	straddling	101339	general
+wariza	poses	wariza	112288	general
+seiza	poses	seiza	51769	general
+yokozuwari	poses	yokozuwari	26921	general
+indian style	poses	indian style	21948	general
+hug	poses	hug	182162	general
+hug from behind	poses	hug from behind	40536	general
+princess carry	poses	princess carry	20361	general
+standing carry	poses	MISS
+headpat	poses	headpat	25424	general
+kiss	poses	kiss	101584	general
+french kiss	poses	french kiss	25122	general
+handholding	poses	handholding	0	general
+portrait	camera	portrait	152697	general
+upper body	camera	upper body	1253618	general
+cowboy shot	camera	cowboy shot	892458	general
+full body	camera	full body	1347401	general
+wide shot	camera	wide shot	24931	general
+close-up	camera	close-up	65955	general
+face focus	camera	face focus	0	general
+from above	camera	from above	152597	general
+from below	camera	from below	124951	general
+from side	camera	from side	356360	general
+from behind	camera	from behind	342785	general
+three-quarter view	camera	three-quarter view	0	general
+dutch angle	camera	dutch angle	167665	general
+eye level	camera	MISS
+foreshortening	camera	foreshortening	72506	general
+perspective	camera	perspective	10096	general
+depth of field	camera	depth of field	127750	general
+blurry background	camera	blurry background	191966	general
+bokeh	camera	bokeh	10958	general
+wide angle	camera	wide angle	0	general
+fisheye	camera	fisheye	6968	general
+panorama	camera	panorama	148	general
+cinematic lighting	lighting and effects	cinematic lighting	0	general
+backlighting	lighting and effects	backlighting	46913	general
+rim light	lighting and effects	rim light	0	general
+sunlight	lighting and effects	sunlight	104968	general
+sunbeam	lighting and effects	sunbeam	13580	general
+light rays	lighting and effects	light rays	34091	general
+god rays	lighting and effects	god rays	0	general
+lens flare	lighting and effects	lens flare	51692	general
+bloom	lighting and effects	bloom	5572	general
+soft lighting	lighting and effects	soft lighting	0	general
+dramatic lighting	lighting and effects	dramatic lighting	0	general
+chiaroscuro	lighting and effects	chiaroscuro	472	general
+dappled sunlight	lighting and effects	dappled sunlight	15659	general
+sunset	lighting and effects	sunset	40568	general
+sunrise	lighting and effects	sunrise	5171	general
+golden hour	lighting and effects	golden hour	405	general
+blue hour	lighting and effects	MISS
+night	lighting and effects	night	178497	general
+moonlight	lighting and effects	moonlight	4973	general
+neon lights	lighting and effects	neon lights	3666	general
+glowing	lighting and effects	glowing	143345	general
+sparkle	lighting and effects	sparkle	241712	general
+motion blur	lighting and effects	motion blur	36185	general
+wind	lighting and effects	wind	69828	general
+rain	lighting and effects	rain	50556	general
+snow	lighting and effects	snow	58215	general
+fog	lighting and effects	fog	7939	general
+steam	lighting and effects	steam	78170	general
+water droplets	lighting and effects	water droplets	0	general
+sweat	lighting and effects	sweat	806304	general
+wet clothes	lighting and effects	wet clothes	63254	general
+see-through	lighting and effects	see-through	0	general
+translucent	lighting and effects	translucent	1075	general
+simple background	environment	simple background	3032387	general
+white background	environment	white background	2466566	general
+grey background	environment	grey background	398375	general
+black background	environment	black background	141975	general
+gradient background	environment	gradient background	195710	general
+two-tone background	environment	two-tone background	67764	general
+transparent background	environment	transparent background	185856	general
+scenery	environment	scenery	77130	general
+detailed background	environment	detailed background	0	general
+city	environment	city	36365	general
+city street	environment	city street	0	general
+street	environment	street	12152	general
+building	environment	building	87861	general
+skyscraper	environment	skyscraper	12058	general
+storefront	environment	storefront	1854	general
+shop	environment	shop	8647	general
+cafe	environment	cafe	4852	general
+interior	environment	interior	0	general
+bedroom	environment	bedroom	21829	general
+bed	environment	bed	141784	general
+living room	environment	living room	1407	general
+kitchen	environment	kitchen	10181	general
+classroom	environment	classroom	27177	general
+school	environment	school	9292	general
+library	environment	library	7383	general
+park	environment	park	3194	general
+bench	environment	bench	22588	general
+forest	environment	forest	51215	general
+tree	environment	tree	241713	general
+field	environment	field	22326	general
+flower field	environment	flower field	14118	general
+grass	environment	grass	121922	general
+sky	environment	sky	641546	general
+blue sky	environment	blue sky	312580	general
+cloud	environment	cloud	412359	general
+clouds	environment	clouds	0	general
+night sky	environment	night sky	0	general
+star	environment	star	0	general
+moon	environment	moon	110046	general
+ocean	environment	ocean	149778	general
+beach	environment	beach	137421	general
+water	environment	water	300093	general
+river	environment	river	11306	general
+mountain	environment	mountain	33250	general
+ruins	environment	ruins	15409	general
+fantasy	environment	fantasy	22062	general
+sci-fi	environment	sci-fi	0	general
+masterpiece	meta	masterpiece	0	general
+best quality	meta	best quality	0	general
+good quality	meta	good quality	0	general
+normal quality	meta	normal quality	0	general
+low quality	meta	low quality	0	general
+worst quality	meta	MISS
+score_1	meta	MISS
+score_3	meta	MISS
+score_5	meta	MISS
+score_7	meta	MISS
+score_9	meta	score_9	0	general
+highres	meta	highres	8564927	meta
+absurdres	meta	absurdres	3184568	meta
+anime screenshot	meta	anime screenshot	15749	meta
+official art	meta	official art	565124	meta
+jpeg artifacts	meta	jpeg artifacts	27463	meta
+year 2025	meta	MISS
+year 2024	meta	MISS
+newest	meta	MISS
+recent	meta	recent	0	general
+mid	meta	mid	0	character
+early	meta	early	0	general
+old	meta	old	19467	general
+safe	meta	safe	0	general
+sensitive	meta	sensitive	0	general
+nsfw	meta	nsfw	0	general
+explicit	meta	explicit	0	general
+artist name	meta	artist name	658805	general
+signature	meta	signature	462164	general
+watermark	meta	watermark	260615	general
+twitter username	meta	twitter username	457773	general
+no text	meta	no text	0	general
+no humans	meta	no humans	245307	general
