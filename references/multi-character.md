@@ -6,6 +6,8 @@ Two people are reliable, three are workable, four break the frame. The count tag
 
 `1girl`, `2girls`, `3girls`, `1boy`, `2boys`, `1other`, and the pair forms `1girl, 1boy`. Put the count tag in the character block, before any general tag. A count tag sets how many bodies the model allocates; a general tag says nothing about which body gets which feature. `multiple girls` leaves the count open and is the weaker choice when the frame needs an exact number.
 
+`6+girls` is a literal crowd count. The author's `6+girls. a very large number of chibi Hatsune Miku in a pile` came back as a chibi pile, and five seeds on this box all produced a dense Miku pile, one a pyramid and one a full-frame grid. It does not bind six individual characters; the ceiling below still applies.
+
 `solo` contradicts a count above one and cancels the second person. Use `solo focus` when one person carries the image and another is present.
 
 ## One sentence per character

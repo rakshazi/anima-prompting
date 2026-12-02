@@ -16,12 +16,14 @@ compatibility: >-
   webp and contact-sheet helpers. Reading a frame needs a client that can display images; a text-only client reports
   the path and says the frame was not judged.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: rakshazi
   source: https://github.com/rakshazi/anima-prompting
   tested-on: >-
-    ComfyUI 0.47.0; anima-turbo-v1.2; qwen_3_06b_base as stable_diffusion; qwen_image_vae; 10 steps, CFG 1.0,
-    er_sde/simple as the default, with settings probes at 4 to 16 steps, CFG 1.0 to 4.5 and four samplers
+    ComfyUI 0.47.0; anima-turbo-v1.2, anima-turbo-v1.2b and anima-base-v1.0; the official Turbo, Highres/Aesthetic
+    Boost and RL LoRAs; qwen_3_06b_base as stable_diffusion; qwen_image_vae; 10 steps, CFG 1.0, er_sde/simple as
+    the default, with five-seed sweeps for the quality prefix, `anime coloring`, v1.2b and the Turbo, Highres and
+    RL LoRAs
 ---
 
 # Anima Prompting
@@ -33,19 +35,25 @@ Use it for characters, scenes, styles, posters, comics and adult work. It will n
 ## Mental model
 
 - **Tags name things, prose places them.** `silver hair` says what; "the girl on the left has short silver hair" says who and where. A tag list with two girls swapped their outfits; the same facts in two sentences bound each feature to the correct girl.
-- **Quality and score tags are a style dial.** `masterpiece, best quality, score_7` returns glossy modern anime. Without the prefix the frame is desaturated and painterly. The prefix is the first thing to remove for a flat, retro or print look.
+- **Quality and score tags are a style dial.** `masterpiece, best quality, score_7` returns glossy modern anime, and the skill's older examples lead with it. The 1.2 card recommends omitting the prefix, because 1.2 already lands glossy and detailed; the card's Aesthetic note and the official Turbo LoRA card say score tags can push the frame into slop. A five-seed sweep on this box kept both variants detailed, with the prefix adding gloss and contrast on most seeds and changing little on two. Treat it as an optional gloss dial, and drop it for a flat, retro or print look.
+- **`anime coloring` is the flat lever on 1.2.** The tag, alias `cel shading \(2d\)`, gives hard-edged 2D highlights and shadows and a simpler background. Across five seeds it kept the hoodie and the white dress while flattening the face and background, so put the outfit tags after it and check the frame.
 - **The encoder is small and literal.** One visible fact per clause, plain nouns, names in place of pronouns. An occluded detail that you describe will be drawn.
 - **At CFG 1 the negative branch is dead.** Turbo has no guidance term, so the negative is multiplied by zero. The same prompt with and without a negative produced pixel-identical files. Every fix goes in the positive at Turbo settings; above CFG 1 the negative comes alive.
 
 ## Settings
 
-| Preset | Model file | Steps | CFG | Note |
+| Route | Model file | Steps | CFG | Note |
 |---|---|---|---|---|
-| Turbo (default) | `anima-turbo-v1.2.safetensors` | 10 | 1.0 | fastest; the defaults in this skill |
-| Base | `anima-base-v1.0.safetensors` | 30 | 4.5 | card settings; absent from the test box |
+| Turbo (default) | `anima-turbo-v1.2.safetensors` | 10 | 1.0 | tested default; the card tunes 8 steps, `euler` |
+| Turbo v1.2b | `anima-turbo-v1.2b.safetensors` | 8 | 1.0 | tested: flatter, less shading and detail; card: closer to Base, better with style LoRAs; no preset |
+| Base | `anima-base-v1.0.safetensors` | 30 | 4.5 | card settings; installed on the test box |
 | Aesthetic | `anima-aesthetic-v1.1.safetensors` | 30 | 4.0 | card settings, no score tags |
+| Base + Turbo LoRA | `anima-base-v1.0.safetensors` + `anima-turbo-lora-v0.2.safetensors` | 8 | 1.0 | tested: softer, more painterly and more varied than Turbo v1.2; `euler`; no preset |
 
 - Sampler `er_sde`, scheduler `simple`. `euler` reads softer and windswept, `euler_ancestral` softer with pose drift, `dpmpp_2m_sde_gpu` glossier and more varied.
+- The 1.2 card tunes the checkpoint for 8 steps, CFG 1 and `euler`, and every new author example uses that pair. The tested default here stays 10 steps `er_sde`; an 8-step `euler` frame at 1024 took 10 s against 15 s and held.
+- v1.2b is the flatter build: less shading and detail; the card puts it closer to Base and pitches it for style LoRAs. Load it with `--unet`; the presets stay on v1.2.
+- The official Turbo LoRA turns Base into a fast sampler, and the Highres/Aesthetic Boost and RL LoRAs are finish levers. The strengths and uses are in `references/loras.md`, "Official LoRAs".
 - Resolution 512 to 1536 per edge, both divisible by 16. A wide frame needs placement prose; 2048 works and costs time.
 - Encoder `qwen_3_06b_base.safetensors` loaded as `stable_diffusion`; VAE `qwen_image_vae.safetensors`.
 - CFG above 1 turns the negative branch on. Above 2 the frame starts to burn colour and simplify.
@@ -73,9 +81,11 @@ masterpiece, best quality, score_7, safe, 1girl, solo, silver hair, blue eyes, w
 
 Add the prose after the tags when the frame needs a room, a relation or a second person. Order inside a block is free; the block order is the convention.
 
+On 1.2 the card recommends dropping the quality prefix and the score tag; the same tags minus that prefix read as the card's detailed 2.5D look. Add `anime coloring` when the brief wants flat traditional anime.
+
 ## Every prompt
 
-1. Lowercase tags, spaces in place of underscores, escaped parentheses. `score_7` keeps its underscore, and so do the emote tags such as `›_‹`.
+1. Lowercase tags, spaces in place of underscores, escaped parentheses. `score_7` keeps its underscore, and so do the emote tags such as `›_‹`. Prose keeps normal English capitalization for character and series names.
 2. Exactly one rating: `safe`, `sensitive`, `nsfw`, `explicit`.
 3. `@` in front of every artist. A bare name did nothing; `@wlop` changed the whole frame.
 4. One artist at a time, or two when a blend is wanted.
@@ -128,7 +138,10 @@ Add the prose after the tags when the frame needs a room, a relation or a second
 | a LoRA | model-only chain, trigger at the front, same-seed strength ladder | `references/loras.md` |
 | an edit to an existing frame | img2img for a restyle, a mask for a local change; denoise sets how much changes | `references/editing.md` |
 | a bad result | strip to one subject and add blocks back one at a time | `references/troubleshooting.md` |
-| a flat or retro look | drop the quality prefix, add a medium or era tag | `references/styles.md` |
+| a flat or retro look | drop the quality prefix, add a medium or era tag; on 1.2 add `anime coloring` for flat 2D anime | `references/styles.md` |
+| a flatter, more neutral look for a style LoRA | 1.2b at 8 steps, `euler`, no quality tags | `references/styles.md` |
+| a gloss and saturation boost at 1536 or 2048 | the official Highres/Aesthetic Boost at 1.0 | `references/loras.md` |
+| a fast sampler on Base | the official Turbo LoRA at 1.0, 8 steps, `euler` | `references/loras.md` |
 | a 4koma or strip | the panel count, `Panel N:` sentences, one identity at the top | `references/composition.md`, "4koma and comic panels" |
 | an exact pose | one pose tag, then prose for the limb that carries the weight | `references/composition.md`, "Pose tags" |
 | a character sheet | front, side and back views, `simple background` | `references/composition.md`, "Character design sheets" |
@@ -144,11 +157,11 @@ The scripts are `comfy.py` (client), `render.py` (text-to-image), `edit.py` (img
 - `references/tags.md`: read when a spelling, a meaning or a post count matters. The offline vocabulary and the live lookup.
 - `references/composition.md`: read for camera, framing, pose tags, light, background construction, design sheets and 4koma.
 - `references/multi-character.md`: read for two or more people: count, reading order, the bleed rule, the ceiling.
-- `references/styles.md`: read for a look: the quality dial, a nine-artist index, medium tags, era, dataset routes and eight tested recipes.
-- `references/loras.md`: read to install, wire, trigger or tune an Anima LoRA.
-- `references/rendering.md`: read before a render: the commands, the graph, the scenes schema, sizes, timings and the failure table.
+- `references/styles.md`: read for a look: the quality dial, the 1.2 no-quality default, `anime coloring`, a nine-artist index, medium tags, era, dataset routes and eight tested recipes.
+- `references/loras.md`: read to install, wire, trigger or tune an Anima LoRA, including the official Turbo, Highres and RL files and the training recipe.
+- `references/rendering.md`: read before a render: the commands, the graph, the scenes schema, the card variants, sizes, timings and the failure table.
 - `references/editing.md`: read before an edit: img2img, masked inpaint, denoise, masks and the edit failure table.
-- `references/comfyui-install.md`: read for a first install, a missing file, a CivitAI download or the licence.
+- `references/comfyui-install.md`: read for a first install, a missing file, a CivitAI download, the official LoRAs or the licence.
 - `references/troubleshooting.md`: read when a frame misfires: the strip-down, the seed sort and the symptom table.
 - `references/adult.md`: read for an explicit scene: anatomy, acts, contact points, fluids, expressions, props, text bubbles, editing and the failure table.
 

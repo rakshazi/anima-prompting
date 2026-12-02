@@ -90,9 +90,13 @@ Run `scripts/check_prompt.py` before a render or a batch. It reads one prompt, a
 | base | `anima-base-v1.0.safetensors` | 30 | 4.5 |
 | aesthetic | `anima-aesthetic-v1.1.safetensors` | 30 | 4.0 |
 
+Two model routes have no preset. `anima-turbo-v1.2b.safetensors` is the flatter build: pass `--unet anima-turbo-v1.2b.safetensors --steps 8 --sampler euler --cfg 1.0`. The official Turbo LoRA runs on Base: `--unet anima-base-v1.0.safetensors --lora anima-turbo-lora-v0.2.safetensors:1.0 --steps 8 --sampler euler --cfg 1.0`. The Highres/Aesthetic Boost and RL files are plain `--lora` flags; the strengths are in `references/loras.md`, "Official LoRAs".
+
 `--preset` selects the model file and its steps and CFG. An explicit `--steps` or `--cfg` wins over the preset. `--unet`, `--encoder` and `--vae` override the file names; the encoder default is `qwen_3_06b_base.safetensors` and the VAE default is `qwen_image_vae.safetensors`. The sampler default is `er_sde`, the scheduler `simple`.
 
-Only Turbo is installed on the box this skill was tested on, so the Base and Aesthetic rows are card claims. The graph is identical; the flags change.
+The 1.2 card tunes the checkpoint for 8 steps, CFG 1, `euler`; an 8-step `euler` frame at 1024 took 10 s against 15 s for the tested 10-step `er_sde` pair and held. The Turbo LoRA card says `er_sde` can fry it and plain `euler` is the neutral choice.
+
+Turbo v1.2, v1.2b, Base v1.0 and the official Turbo, Highres/Aesthetic Boost and RL LoRAs are installed on the box this skill was tested on; the Aesthetic rows are still card claims. The graph is identical; the flags change.
 
 The model card names `euler_a`; the ComfyUI sampler list has no `euler_a`, because the same sampler is called `euler_ancestral` there. Use `euler_ancestral` when the card or a guide says `euler_a`.
 
@@ -113,9 +117,11 @@ Both edges are divisible by 16. The card's range is 512 to 1536 per edge, and th
 | 9:16 | 864x1536 | 1.33 | phone |
 | 2mp-16:9 | 2048x1152 | 2.36 | outside-range probe, blog plate |
 
-Measured at 10 steps, warm model: 512x512 2.9 s, 1024x1024 12.7 s, 1536x864 16.2 s, 1152x1728 27.3 s, 2048x1152 33.9 s, 1536x1536 34.0 s, 2048x2048 78.7 s. Cost tracks pixels at roughly 15 s per megapixel. A cold model load adds a few seconds once.
+Measured at 10 steps, warm model: 512x512 2.9 s, 1024x1024 12.7 s, 1536x864 16.2 s, 1152x1728 27.3 s, 2048x1152 33.9 s, 1536x1536 34.0 s, 2048x2048 78.7 s. Cost tracks pixels at roughly 15 s per megapixel. A cold model load adds a few seconds once. At 8 steps with `euler`, 1024x1024 took 10 s on the same box.
 
 What the resolution probe showed: 512, 1024, 1152x1728 and 1536x1536 all held anatomy and detail, with no repeating pattern. 2048x1152 and 2048x2048 also held, with a small face at the wide size and a hidden arm at the square size. The weak frame was 1536x864, where the standing subject sat small at the right edge and left most of the canvas empty; that is a composition problem, fixed with placement prose, and see `references/composition.md`.
+
+The official Highres/Aesthetic Boost LoRA at 1.0 across five seeds at 2048x1152 raised gloss and saturation and pulled the crop closer; both the base and the LoRA held structurally. The card says 1536 works without issues and 2048 no longer falls apart, and the file was trained at 512, 1024 and 1536. The RL LoRA at 1.3 on v1.2 read warmer and more contrasty across five seeds, with a more rendered look, and the pose changed on some; start at 1.0.
 
 ## The scenes schema
 

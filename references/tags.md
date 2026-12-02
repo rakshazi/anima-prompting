@@ -346,6 +346,7 @@ Spelling: lowercase, spaces in place of underscores, escaped parentheses, `score
 | `bokeh` | out-of-focus light discs |
 | `fisheye` | curved wide lens |
 | `panorama` | very wide frame |
+| `projected inset` | a projected image of a face or scene in the background |
 
 ## Lighting and effects
 

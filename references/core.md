@@ -14,6 +14,8 @@ Tag dropout was part of training. You do not need every true tag about a frame. 
 
 Write tags in lowercase. Replace underscores with spaces. `score_7` and the emote tags keep their underscore, because those families are spelled that way; every other tag uses spaces. Escape literal parentheses with a backslash: `ask \(artist\)`, `amatsukaze \(kancolle\)`. Separate tags with a comma and one space. The encoder does not fuzzy-match: `long air` is a different token from `long hair` and will do nothing useful.
 
+Prose keeps normal English capitalization for character and series names; the lowercase rule is for tags. When Danbooru and Gelbooru spell a tag differently, use the Gelbooru form (card).
+
 ```
 long hair, blue eyes, white dress, looking at viewer
 ask \(artist\), amatsukaze \(kancolle\), score_7
@@ -41,6 +43,8 @@ year 2025, newest, normal quality, score_5, highres, safe, 1girl, oomuro sakurak
 
 The prose block goes after the tags, or you can weave tags into the sentences ("boorified prose"). The hybrid frame held the subject and the room in the probe, and it reads better than a wall of tags when the scene has relations.
 
+For pure natural language, write at least two sentences (card). A one-line prose prompt under-specifies the frame, and the card says it can produce unexpected content.
+
 ## Quality, year, meta and safety tags
 
 The card's recommended positive prefix:
@@ -65,11 +69,13 @@ Meta tags: `highres`, `absurdres`, `anime screenshot`, `official art`, `jpeg art
 
 Safety tags: `safe`, `sensitive`, `nsfw`, `explicit`. Put exactly one in the prompt and pick it from the most explicit thing actually visible. The tag is conditioning, and it changes styling as well as content.
 
-What the probes showed. Without a quality prefix the frame came back desaturated blue-grey with a painterly texture and a less refined face. With `masterpiece, best quality` it was glossy modern anime on a bright ground. Adding `score_7` changed little beside the quality pair. Adding `highres, absurdres` raised the gloss and shortened the dress. The prefix is a style dial as much as a quality dial; drop it for flat, retro or painterly looks, and see `references/styles.md` for the dial positions.
+What the probes showed. In the original probe, a silver-haired girl on a plain ground, the no-prefix frame came back desaturated blue-grey with a painterly texture and a less refined face. With `masterpiece, best quality` it was glossy modern anime on a bright ground. Adding `score_7` changed little beside the quality pair. Adding `highres, absurdres` raised the gloss and shortened the dress. The prefix is a style dial as much as a quality dial; drop it for flat, retro or painterly looks, and see `references/styles.md` for the dial positions.
+
+The 1.2 card recommends no quality tags on Turbo v1.2, and says to add them only when a particular prompt improves. On a 1024 character scene at 8 steps with `euler` across five seeds, the same prompt with and without `masterpiece, best quality, score_7` stayed detailed in both variants; the prefix added gloss and contrast on most seeds and changed little on two. The Aesthetic note and the Turbo LoRA card say score tags can push the frame into slop. On 1.2 the prefix is an optional gloss dial and `score_7` is off by default; `anime coloring` is the flat route. Turbo v1.2b follows the same rule. Base still wants the prefix, and Aesthetic wants no score tags.
 
 The rating probe on a bed scene: `safe` still produced a sheer slip dress and visible cleavage; `explicit` exposed the breasts; `nsfw` was the most exposed of the four; the unrated frame sat close to `safe`. The tag sets a dataset register, and the scene's nouns set the content. On a rear-view nude with no genitals visible, `explicit` and `nsfw` converged to nearly the same frame. Choose the rating by what is visible, and put the clothing and pose nouns in the prompt where they matter.
 
-`Base` and `Aesthetic` differ on the score tags: the card says to use no `score_*` in either prompt on Aesthetic, because the model is already quality-tuned and the anchors push it into slop. That is a card claim; only Turbo is installed on the box this skill was tested on, so the score rule for Aesthetic is labelled `card` here.
+`Base` and `Aesthetic` differ on the score tags: the card says to use no `score_*` in either prompt on Aesthetic, because the model is already quality-tuned and the anchors push it into slop. That is a card claim; Aesthetic is not installed on the box this skill was tested on, so the score rule for Aesthetic is labelled `card` here.
 
 ## Artist tags
 
@@ -84,6 +90,8 @@ The tested artist frames used the same subject block and seed, so the style chan
 ## Weights
 
 Syntax: `(tag:1.4)`, and the same form works around a phrase inside a sentence. The card's own example is `(chibi:2)`, and the warning that Anima needs a higher weight than SDXL is correct.
+
+An artist weight goes inside the parentheses: `(@wlop:1.8)`. The `@` is part of the tag text, so `@(wlop:1.8)` weights the wrong token.
 
 The tested ladder on `chibi`, same seed and subject:
 
@@ -132,7 +140,7 @@ An ordinary English word that is also a booru tag snaps the frame to the tag's d
 | `wet` | Soaked, transparent clothing, droplets, glistening skin. | `rain` for weather, `wet clothes` for the garment only. |
 | `lace` | The garment becomes lace, or gains a lace panel. | `lace trim` for an accent, or name the fabric. |
 | `blurry` | A faint edge softness; the figure stayed sharp at the end of a prompt. | Say what is out of focus, or use `depth of field`. |
-| `cel shading` | Flat cel fills, bold outline, poster colour. | Keep it when that look is wanted; drop it for soft shading. |
+| `cel shading` | Flat cel fills, bold outline, poster colour. | Keep it when that look is wanted, or use `anime coloring` for the 2D tag; drop both for soft shading. |
 
 Three more words did nothing at the end of a full prompt: `monochrome`, `cosplay`, `anime`. They are weak levers there. `monochrome` is still a real tag and can win when it leads; `cosplay` means a character dressed as a different character, so it is the wrong word for a costume; `anime` is the model's default register and adds nothing.
 

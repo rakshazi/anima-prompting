@@ -32,6 +32,19 @@ The working band is 0.6 to 1.0, with 0.8 as the default. Anatomy and composition
 
 The trigger is a dial in this file. The style arrived without `skrpastel`; the word sharpened the lavender cast and loosened the dress. Test a new LoRA with the trigger on and off at the same seed before you decide it needs one.
 
+## Official LoRAs
+
+CircleStone Labs ships four public Anima LoRAs on CivitAI. All are model-only files with no CLIP tensors. The install recipe is in `references/comfyui-install.md`, "A LoRA from CivitAI"; the render flags are in `references/rendering.md`, "Settings".
+
+| LoRA | File | Strength | Use | Evidence |
+|---|---|---|---|---|
+| Turbo v0.2 | `anima-turbo-lora-v0.2.safetensors` | 1.0, down to 0.7 | Base v1.0, 8-12 steps, CFG 1, `euler` | tested across 5 seeds: a softer, more painterly finish and more varied compositions than Turbo v1.2; detail is comparable and background detail lower; the card says `er_sde` can fry it and plain `euler` is neutral |
+| Highres/Aesthetic Boost v1.0 | `anima-highres-aesthetic-boost.safetensors` | 1.0 | 1536 and 2048 frames, a gloss and saturation bump | tested across 5 seeds at 2048x1152: brighter, glossier and more saturated, with a closer crop; both base and LoRA held structurally; the card says 1536 works without issues and 2048 no longer falls apart |
+| RL v0.1 | `anima-rl-v0.1.safetensors` | 1.0, 1.3 on v1.2 | warmth and contrast | tested across 5 seeds at 1.3 on v1.2: consistently warmer and more contrasty, with a more rendered look; the pose changed on some seeds; the card says 1.0 and raise it on a strong aesthetic finetune |
+| Greg Rutkowski Style v1.0 | `anima-greg-rutkowski-style.safetensors` | 0.8 | style, natural language prompts | card: trigger `@greg rutkowski`, trained on preview3 |
+
+The Turbo LoRA targets Base. On a Turbo checkpoint the distillation is already in the file, so start with the checkpoint and add the LoRA only if a same-seed test shows a gain. The Highres and RL files were trained on preview3 and loaded on v1.2 in the tests above. The official files have no trigger words; the effect is the file.
+
 ## Style LoRAs and character LoRAs
 
 A style LoRA changes palette, linework and finish, and it applies to every subject. A character LoRA injects one identity, and its trigger is usually the character name. The wiring is identical.
@@ -45,6 +58,10 @@ Two LoRAs are the working ceiling. Chain them model-only, give each a strength t
 ## The same-seed A/B rule
 
 Every strength claim needs one prompt, one seed and one variable. Render the base, then the LoRA at 0.6, 0.8 and 1.0 on the same seed. A different seed hides the LoRA's effect inside the seed's variation, which is large on this model. The l1 to l5 set above is one such A/B.
+
+## Training an Anima LoRA
+
+The card and the author's Greg Rutkowski LoRA card give the working recipe: use Base v1.0 as the training target, with rank 32, global batch 4, AdamW at 2e-5 with betas 0.9 and 0.99, mixed resolution 512, 1024 and 1536, and `sigmoid_scale=1.3` optional for fine detail. Set `llm_adapter_lr=0` and leave the LLM adapter out of training: it processes the Qwen3 embeddings before the diffusion model, holds a surprising amount of the model's knowledge, and degrades easily. The author's training config and dataset are attached to the Greg Rutkowski LoRA page. Base is the training target because it has no aesthetic tuning for a LoRA to overcome.
 
 ## Failure table
 

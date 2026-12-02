@@ -66,6 +66,7 @@ These are vocabulary tags; no probe tested them as levers. The reliable depth tr
 - Booru has no positional tag. "On the left" is prose, and the prose works: with two girls, the left/right sentences bound each hair colour and dress to the correct girl. See `references/multi-character.md` for the full rule.
 - Read order is left to right, then top to bottom. Describe the leftmost person first, then the next, then the last. A prompt that interleaves two people invites swapped features.
 - A character design sheet reads front, side, back. A 4koma reads panel by panel. Both layouts put the reading order in the prose.
+- `projected inset` puts a larger projected image of a face or scene behind the subject, like a poster or a memory. The author's Metal Gear poster put `official art, @shinkawa youji, profile, projected inset` in the tag block and produced a Miku face above a kneeling Teto, with a second inset face behind. Five seeds on this box all reproduced the big projected face behind the kneeling figure, with a smaller second inset in some. Pair it with `official art` and one artist.
 
 ## Light
 

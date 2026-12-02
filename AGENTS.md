@@ -17,6 +17,7 @@ The lint checks the body budget, the reference map, the section pointers, repeat
 
 - A new finding gets one home: the section of the reference it belongs to, written as the rule plus the wording that worked. A finding that refines an existing rule edits that rule in place.
 - `tested` means a render on this box showed it. A claim from the model card or a CivitAI guide that no frame exercised says `card` or `untested`.
+- A claim that a prompt change moves the frame gets a seed sweep with fresh seeds: n=3 for a wording nit or a single-tag tweak, n=5 for a new setting, model, LoRA, or a rule. One prompt, one variable, the same prompt across the sweep. A claim that survives one seed is an anecdote.
 - Point at a section in this form: `references/foo.md`, "Section". The lint resolves that form and no other.
 - Prose is one line per paragraph: no hard wraps. Tables, fences, list items and frontmatter keep their own line breaks.
 - A command has one home: `references/rendering.md`, except the tag lookup, whose home is `references/tags.md`. `SKILL.md` points at the file and never lists flags.
@@ -26,7 +27,7 @@ The lint checks the body budget, the reference map, the section pointers, repeat
 
 ## Boundaries
 
-- Never put a host path, an instance id, an API key or the owner's private LoRA catalogue in a shipped file. The public Anima file names and the one public LoRA are fine.
+- Never put a host path, an instance id, an API key or the owner's private LoRA catalogue in a shipped file. The public Anima file names and the official or otherwise public LoRAs are fine.
 - Write technique, with no hedging or apologetic framing. The reader wants the clause that rendered.
 - Keep `adult` as the identity word in the block.
 - A tag name or a prompt line that appears in two references has one home; link to it from the other.

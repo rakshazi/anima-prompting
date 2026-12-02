@@ -120,6 +120,19 @@
         "It reports the frame path and a verdict after reading the edit",
         "When no server answers, it gives the command from references/editing.md"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "I am using Anima Turbo v1.2. Should I start with masterpiece, best quality, score_7, and which sampler?",
+      "expected_output": "The 1.2 card recommends no quality tags; the prefix is optional gloss, score_7 is off by default, the tuned pair is 8 steps, CFG 1.0 and euler, and anime coloring is the flat lever.",
+      "assertions": [
+        "It says the 1.2 card recommends no quality tags by default",
+        "It says score_7 can push the frame toward slop",
+        "It names 8 steps, CFG 1.0 and euler as the card's setting",
+        "It names anime coloring as the flat-look lever",
+        "It says masterpiece, best quality is optional gloss",
+        "It does not offer a negative prompt as a fix at CFG 1"
+      ]
     }
   ]
 }

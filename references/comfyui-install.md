@@ -50,8 +50,9 @@ The other presets are separate diffusion files, same folder, same wiring:
 |---|---|---|
 | `anima-base-v1.0.safetensors` | 4.18 GB | base, 30 steps, CFG 4.5 |
 | `anima-aesthetic-v1.1.safetensors` | 4.18 GB | aesthetic, 30 steps, CFG 4.0 |
+| `anima-turbo-v1.2b.safetensors` | 4.18 GB | no preset, 8 steps, CFG 1.0, `euler` |
 
-Download one of them only when you want that preset. The encoder and VAE stay the same. The card also lists `anima-aesthetic-v1.0b`, a pure aesthetics finetune, and older turbo and preview builds; the file names in `references/rendering.md`, "Settings" are the ones the presets expect.
+Download one of them only when you want that version. The encoder and VAE stay the same. The card also lists `anima-aesthetic-v1.0b`, a pure aesthetics finetune, and older turbo and preview builds; the file names in `references/rendering.md`, "Settings" are the ones the presets expect.
 
 ## A LoRA from CivitAI
 
@@ -65,6 +66,15 @@ curl -L --fail --max-time 600 \
 ```
 
 The version id and file id belong to the Sakura Pastel v1 file. To install a different LoRA, read the model's API record (`https://civitai.com/api/v1/models/<id>`) and take the first file of the newest version; the `downloadUrl` field carries the same route. Keep the `.safetensors` name the file ships with, since the loader shows that name.
+
+CircleStone's official LoRAs are public CivitAI models. The strengths and uses are in `references/loras.md`, "Official LoRAs".
+
+| LoRA | CivitAI model | File | Size |
+|---|---|---|---|
+| Turbo v0.2 | 2560840 | `anima-turbo-lora-v0.2.safetensors` | 142 MB |
+| Highres/Aesthetic Boost v1.0 | 2540444 | `anima-highres-aesthetic-boost.safetensors` | 132 MB |
+| RL v0.1 | 2583128 | `anima-rl-v0.1.safetensors` | 142 MB |
+| Greg Rutkowski Style v1.0 | 2536147 | `anima-greg-rutkowski-style.safetensors` | 132 MB |
 
 A LoRA download needs an Anima-trained file. A CivitAI page that lists SDXL, Illustrious, Pony or Flux as the base model is the wrong file for this graph.
 

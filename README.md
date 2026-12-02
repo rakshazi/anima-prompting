@@ -8,7 +8,7 @@ It covers a single character, a two-girl or three-girl scene, artist and medium 
 
 ## Tested means a local render
 
-Every claim in this repo comes from frames rendered on ComfyUI 0.47.0 with `anima-turbo-v1.2` and read by eye. The default is 10 steps, CFG 1.0, `er_sde` / `simple`; the settings probes vary steps, CFG and sampler, and a table states the settings when they differ from that default. The probe ids in the reference tables (`t1`, `b4`) point at those frames. Card claims that could not be tested on this box, mainly the Base and Aesthetic settings, are labelled `card`.
+Every claim in this repo comes from frames rendered on ComfyUI 0.47.0 with `anima-turbo-v1.2`, `anima-turbo-v1.2b`, `anima-base-v1.0` and the official Turbo, Highres/Aesthetic Boost and RL LoRAs where the table says so, and read by eye. The default is 10 steps, CFG 1.0, `er_sde` / `simple`; the settings probes vary steps, CFG and sampler, and a table states the settings when they differ from that default. The probe ids in the reference tables (`t1`, `b4`) point at those frames. Prompt effects are seed sweeps, n=3 for a wording nit and n=5 for a new setting, model, LoRA or rule. Card claims that could not be tested on this box, mainly the Aesthetic settings, are labelled `card`.
 
 ## What's inside
 
@@ -19,11 +19,11 @@ Every claim in this repo comes from frames rendered on ComfyUI 0.47.0 with `anim
 | `references/tags.md` | the offline vocabulary by group, and the live lookup commands |
 | `references/composition.md` | camera, lens, pose tags, light, background construction, design sheets, 4koma |
 | `references/multi-character.md` | count tags, per-person sentences, reading order, the bleed rule, the ceiling |
-| `references/styles.md` | the quality dial, a nine-artist index, medium tags, era, dataset routes, eight tested recipes, the print trap |
-| `references/loras.md` | model-only wiring, trigger words, the measured strength band, failure table |
+| `references/styles.md` | the quality dial, the 1.2 no-quality default, `anime coloring`, a nine-artist index, medium tags, era, dataset routes, eight tested recipes, the print trap |
+| `references/loras.md` | model-only wiring, trigger words, official LoRAs, the measured strength band, training recipe, failure table |
 | `references/rendering.md` | the graph, wiring rules, queue loop, scripts, commands, scenes schema, sizes, timings, failures |
 | `references/editing.md` | img2img and masked inpaint, denoise and mask rules, edit commands, failures |
-| `references/comfyui-install.md` | ComfyUI install, folder map, the three files and URLs, CivitAI recipe, licence |
+| `references/comfyui-install.md` | ComfyUI install, folder map, the three files and URLs, CivitAI recipe, official LoRAs, licence |
 | `references/troubleshooting.md` | the strip-down, the four-seed sort, the symptom table |
 | `references/adult.md` | the explicit block, anatomy and state, acts and geometry, props, failure modes |
 | `scripts/comfy.py` | health check, HTTP, queue, wait, download, webp shrink, size parsing |
@@ -76,6 +76,7 @@ For a render, ComfyUI needs the three Anima files. `references/comfyui-install.m
 - "What does `twintails` mean, and how many posts does it have?"
 - "Render this at 1152x1728 with seed 424242 and show me the frame."
 - "My Anima LoRA does nothing. What is wrong?"
+- "Should I use Turbo v1.2, v1.2b, or Base with the Turbo LoRA?"
 - "Write an explicit scene with the adult block and these tags."
 
 ## The adult file
@@ -90,6 +91,8 @@ For a render, ComfyUI needs the three Anima files. `references/comfyui-install.m
 - Anima by CircleStone Labs and Comfy Org, built on NVIDIA Cosmos. The model card is authoritative for versions, settings and licence.
 - Tag data from Danbooru and Gelbooru; the live lookup uses the Danbooru API.
 - The Sakura Pastel LoRA by its CivitAI author (model 3018493), used for the measured strength band.
+- The official Turbo, Highres/Aesthetic Boost and RL LoRAs by CircleStone Labs (CivitAI models 2560840, 2540444 and 2583128), used for the official LoRA table.
+- The Greg Rutkowski Style LoRA by CircleStone Labs (CivitAI model 2536147), whose card supplies the training recipe.
 - Prompting research: the MIT `Volnovik/anima-prompting` skill, CivitAI article 33857 ("Anima Generation Guide: Part 4, Prompting") and the Anima model card. Ideas only.
 - ComfyUI by the ComfyUI project and its contributors.
 

@@ -15,6 +15,8 @@ The same subject with and without the prefix is two different models:
 
 So the prefix is the first thing to remove when the brief asks for flat, retro, vintage, painterly or print-like work. Keep the safety rating when the frame needs one. On Aesthetic the quality words are redundant and the score tags are counterproductive; that rule is a card claim and is labelled in `references/core.md`.
 
+The 1.2 card recommends no quality tags: the version is already tuned toward a detailed 2.5D look. The Aesthetic note and the Turbo LoRA card say score tags push the frame into slop. On a 1024 character scene at 8 steps with `euler` across five seeds, both variants read as detailed; the prefix added gloss and contrast on most seeds and changed little on two, so on 1.2 the prefix is an optional gloss dial and `score_7` is off by default. Turbo v1.2b is flatter still: five seeds on this box and the author's same-seed grid show less shading and detail than 1.2; the card puts it closer to Base and pitches it for style LoRAs. Use 1.2 for detail and 1.2b when a style LoRA needs room, both at 8 steps, `euler`, CFG 1.
+
 ## Artist tags
 
 An artist tag is the strongest style switch that fits in one token, and the `@` makes it work. The four measured frames, same subject and seed:
@@ -43,6 +45,7 @@ The eight tested recipes below each held together, except the era recipe. The ta
 | Tag family | Examples | What they gave |
 |---|---|---|
 | anime still | `anime screenshot`, `official art`, `highres` | a framed anime still, environment included |
+| anime coloring | `anime coloring`, `cel shading \(2d\)` | hard-edged 2D highlights and shadows, a flat traditional anime look |
 | watercolour | `watercolor \(medium\)`, `traditional media`, `paper texture`, `soft edges` | paper grain, soft edges, painted face |
 | oil | `oil painting \(medium\)`, `impasto`, `canvas texture`, `thick brush strokes` | canvas grain, thick paint, painted face |
 | ink | `lineart`, `monochrome`, `ink` | black-and-white line drawing, ink splatter |
@@ -52,6 +55,8 @@ The eight tested recipes below each held together, except the era recipe. The ta
 | flat poster | `flat color`, `vector art`, `minimal shading`, `poster`, `bold shapes` | flat fills, bold shapes, poster colour |
 
 The medium tags are `(medium)` tags with escaped parentheses. Keep the escape; the prompt form is `oil painting \(medium\)`, and a raw `oil painting (medium)` adds two loose parenthetical tokens.
+
+`anime coloring` is the flat lever on 1.2. Across five seeds on a hoodie and a white-dress prompt it produced hard-edged highlights and shadows, a simpler background and a flatter face, and kept the outfit. It pairs with the card's no-quality default: drop the prefix, add `anime coloring`, and keep `safe` and the scene nouns.
 
 ## Year and period tags
 
