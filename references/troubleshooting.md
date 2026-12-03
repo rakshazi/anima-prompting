@@ -21,6 +21,8 @@ Run the same prompt on four seeds. A defect on one seed is the seed; a defect on
 
 This is also the honest way to test a fix. Change one clause, run four seeds, and keep the change only when the defect goes away on most of them.
 
+**Compare on Base.** A prompt-quality A/B belongs on `anima-base-v1.0` at 30 steps, CFG 4.5. Turbo is distilled for speed, its detail and variety are compressed, and a finetune or a merge on top can hide a weak prompt behind a strong look. A comparison run on Turbo answers a question about that checkpoint. Two complex prompts on Base answer the question about the prompt. An artist or style A/B runs on the checkpoint you will ship: the artist table in [references/styles.md](references/styles.md) was measured on Turbo v1.2 at 10 steps, CFG 1.
+
 ## Symptom table
 
 | Symptom | Cause | Fix |
@@ -30,7 +32,7 @@ This is also the honest way to test a fix. Change one clause, run four seeds, an
 | Merged characters | features listed as tags with no owner | one sentence per character, in reading order, feature inside the sentence |
 | Cloned pair | count plus action, no features | give each person a full identity packet before the interaction clause |
 | Clothing override | a location or act implies clothes; `completely nude` sits early | put the nude clause immediately before the act tags, or name the garment last |
-| Extra tail | the tail clause is vague and the camera is behind | use the single-tail clause in `references/adult.md`, "Failure table"; crop one plume out of frame |
+| Extra tail | the tail clause is vague and the camera is behind | use the single-tail clause in [Failure table](references/adult.md#failure-table); crop one plume out of frame |
 | Extra limb | a complex lift or a three-body act | simplify the lift, crop tighter, or split into two frames |
 | Bad hands | interlocked or dynamic poses | use a static pose, keep hands apart, or crop them at the frame edge |
 | Invented text | a sign was requested; `no text` garbled it | remove the sign noun, or shorten the phrase; `no text` cannot delete a requested sign |
@@ -38,13 +40,15 @@ This is also the honest way to test a fix. Change one clause, run four seeds, an
 | Burned colours | CFG above 2 on Turbo | return to CFG 1.0; the negative needs guidance, and Turbo has none |
 | Default busty build | no build tag, so the prior fills it | name the build: `small breasts`, `medium breasts`, `slim`, `toned` |
 | Tag ignored | a near-empty tag, or a tag with no owner | describe the thing in prose, or weight the tag at 1.5 |
-| Wrong character | a sparse or borrowed character tag | write the name, the series and the hair, eyes and outfit; use a character LoRA for exactness |
+| Wrong character | a written feature overrode the character tag, or the tag is too thin to carry her | delete every feature clause and keep `name, series`; if she is still wrong, check her post count and build a verified identity packet, or use a character LoRA |
+| An element appears twice | the same noun sits in the tag block and in the prose | keep one home for it: the tag or the sentence |
+| A tag does nothing | the tag has no training exposure | run `scripts/taglookup.py --audit`; a 0-post name is a phrase, so swap in the strong form or back it with prose |
 | LoRA dead | file outside the loader list, or a non-Anima base | check `/object_info/LoraLoaderModelOnly`, then the file's base model |
 | Subject small at the edge | a wide ratio with a standing prompt | place her with prose: "on the left third", "in the centre" |
 | Text illegible | a long phrase on a small sign | shorten to one or two words; short signs render |
 | Retro or painterly look collapsed to anime | the quality prefix is still on | drop the prefix, add a medium tag or the dataset route |
 
-The last row is the most common: the prefix is a style choice, and it wins over a medium tag when both are present. `references/styles.md` has the dial.
+The last row is the most common: the prefix is a style choice, and it wins over a medium tag when both are present. [references/styles.md](references/styles.md) has the dial.
 
 ## The rating and the clothing
 
@@ -60,4 +64,4 @@ The reverse also holds: a fully clothed frame with `explicit` still gets a sexua
 - **512 to 1536 per edge**, both divisible by 16. A wide frame needs placement prose; a square frame at 2048 can hide an arm.
 - **The negative at CFG 1** changes nothing. Spend the tokens on the positive.
 
-Adult-specific symptoms, including the tail split, the busty default and the clothing override under a sex act, are in `references/adult.md`, "Failure table".
+Adult-specific symptoms, including the tail split, the busty default and the clothing override under a sex act, are in [Failure table](references/adult.md#failure-table).

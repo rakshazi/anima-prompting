@@ -17,6 +17,14 @@ HOST_PATHS = ["/" + "home/", "/" + "Users/", "ComfyUI" + "-Installs",
               "instance" + "-model-paths", "rakshazi/" + "ComfyUI-Shared"]
 
 
+def slug(heading):
+    return re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", heading.strip().lower()))
+
+
+def anchors(text):
+    return {slug(h) for h in re.findall(r"^#+ (.+)$", text, flags=re.M)}
+
+
 def literals(text):
     return {" ".join(m.split()) for m in re.findall(r"`([^`\n]+)`", text) if len(m.split()) >= MIN_WORDS}
 
@@ -60,10 +68,12 @@ def main():
         for name in set(re.findall(r"references/([\w.-]+\.md)", t)):
             if not (root / "references" / name).is_file():
                 out.append(f"{p.name} points at references/{name}, which does not exist")
-        for name, head in re.findall(r'`references/([\w.-]+\.md)`, "([^"]+)"', t):
+        for name, anchor in re.findall(r"\]\(references/([\w.-]+\.md)(?:#([\w.-]+))?\)", t):
             target = (root / "references" / name).read_text() if (root / "references" / name).is_file() else ""
-            if not re.search(rf"^#+ {re.escape(head)}", target, flags=re.M):
-                out.append(f'{p.name} points at "{head}" in references/{name}: no such heading')
+            if anchor and anchor not in anchors(target):
+                out.append(f"{p.name} links references/{name}#{anchor}: no such heading")
+        for name in set(re.findall(r"(?<!\[)`references/([\w.-]+)\.md`", t)):
+            out.append(f"{p.name} has a bare pointer `references/{name}.md`; write [section](references/{name}.md#section) instead")
 
     # example prompts in fenced blocks reuse vocabulary on purpose
     flat = {p: " ".join(re.sub(r"```.*?```", "", t, flags=re.S).split()) for p, t in text.items()}

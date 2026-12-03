@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from unittest import mock
@@ -115,7 +116,7 @@ class GraphTests(unittest.TestCase):
             stderr = io.StringIO()
             with contextlib.redirect_stderr(stderr):
                 code = render.main()
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 2)
         self.assertIn("--lora wants NAME:STRENGTH, got 'foo:bar'", stderr.getvalue())
 
     def test_size_grid(self):
@@ -224,7 +225,7 @@ class EditCliTests(unittest.TestCase):
             argv = ["edit.py", "--image", str(Path(tmp) / "x.png"), "--mode", "inpaint", "--prompt", "p"]
             with mock.patch.object(sys, "argv", argv), contextlib.redirect_stderr(io.StringIO()) as err:
                 code = edit.main()
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 2)
         self.assertIn("inpaint without a mask", err.getvalue())
 
     def test_mask_must_match_the_image_size(self):
@@ -237,7 +238,7 @@ class EditCliTests(unittest.TestCase):
                     "--prompt", "p", "--dry-run"]
             with mock.patch.object(sys, "argv", argv), contextlib.redirect_stderr(io.StringIO()) as err:
                 code = edit.main()
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 2)
         self.assertIn("same pixel size", err.getvalue())
 
     def test_denoise_must_be_above_zero(self):
@@ -247,7 +248,7 @@ class EditCliTests(unittest.TestCase):
             argv = ["edit.py", "--image", str(frame), "--prompt", "p", "--denoise", "0", "--dry-run"]
             with mock.patch.object(sys, "argv", argv), contextlib.redirect_stderr(io.StringIO()) as err:
                 code = edit.main()
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 2)
         self.assertIn("--denoise 0.0", err.getvalue())
 
     def test_dry_run_prints_the_img2img_graph(self):
@@ -349,6 +350,111 @@ class TagTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("references/tags.md", stderr.getvalue())
 
+    def test_spelling_verdict(self):
+        self.assertIn("only spelling", taglookup.verdict(646303, None))
+        self.assertIn("keep the Danbooru form", taglookup.verdict(646303, 0))
+        self.assertIn("measured row in core.md", taglookup.verdict(0, 115030))
+        self.assertIn("either spelling", taglookup.verdict(646303, 115030))
+
+    def test_both_reports_the_gelbooru_count(self):
+        class FakeResponse:
+            def __init__(self, body):
+                self.body = json.dumps(body).encode()
+
+            def read(self):
+                return self.body
+
+            def close(self):
+                pass
+
+        def fake_urlopen(request, timeout=0):
+            if "gelbooru" in request.full_url:
+                return FakeResponse([{"value": "wink", "post_count": "115030", "type": "tag"}])
+            return FakeResponse([{"name": "wink", "post_count": 0, "category": 0}])
+
+        out = io.StringIO()
+        with mock.patch.object(urllib.request, "urlopen", fake_urlopen), \
+                mock.patch.object(taglookup, "SNAPSHOT", "/nonexistent/snapshot.json"), \
+                mock.patch.object(sys, "argv", ["taglookup.py", "wink", "--both", "--no-wiki"]), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(taglookup.main(), 0)
+        text = out.getvalue()
+        self.assertIn("gelbooru: 115030 posts", text)
+        self.assertIn("measured row in core.md", text)
+
+    def test_audit_allow_accepts_a_deliberate_phrase(self):
+        def fake_count(args, segment, cache):
+            posts = 0 if segment == "adult" else 1074622
+            return {"prompt": segment, "posts": posts, "missing": segment == "adult"}
+
+        with mock.patch.object(taglookup, "count", fake_count), \
+                mock.patch.object(sys, "argv", ["taglookup.py", "--audit", "adult, grey hair",
+                                                "--allow", "adult"]), \
+                contextlib.redirect_stdout(out := io.StringIO()):
+            code = taglookup.main()
+        self.assertEqual(code, 0)
+        self.assertIn("(allowed)", out.getvalue())
+
+    def test_bands(self):
+        self.assertEqual(taglookup.band(0), "not a tag")
+        self.assertEqual(taglookup.band(299), "weak")
+        self.assertEqual(taglookup.band(300), "thin")
+        self.assertEqual(taglookup.band(10000), "strong")
+
+    def test_audit_segments_drops_counts_ratings_and_prose(self):
+        text = ("masterpiece, best quality, score_7, year 2025, safe, 1girl, solo, grey hair, "
+                "(blue eyes:1.2), @wlop, city street lights reflect on the wet pavement in the rain")
+        self.assertEqual(taglookup.audit_segments(text), ["solo", "grey hair", "blue eyes"])
+
+    def test_audit_reads_counts_and_fails_on_a_weak_tag(self):
+        counts = {"grey_hair": 1074619, "silver_hair": 0}
+
+        class FakeResponse:
+            def __init__(self, body):
+                self.body = json.dumps(body).encode()
+
+            def read(self):
+                return self.body
+
+            def close(self):
+                pass
+
+        def fake_urlopen(request, timeout=0):
+            query = urllib.parse.parse_qs(urllib.request.urlparse(request.full_url).query)
+            name = query["search[name]"][0]
+            if name in counts:
+                return FakeResponse([{"name": name, "post_count": counts[name], "category": 0}])
+            return FakeResponse([])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = str(Path(tmp) / "counts.json")
+            out = io.StringIO()
+            with mock.patch.object(taglookup, "CACHE", cache), \
+                    mock.patch.object(taglookup, "SNAPSHOT", str(Path(tmp) / "no-snapshot.json")), \
+                    mock.patch.object(urllib.request, "urlopen", fake_urlopen), \
+                    mock.patch.object(sys, "argv", ["taglookup.py", "--audit",
+                                                    "safe, 1girl, grey hair, silver hair",
+                                                    "--delay", "0"]), \
+                    contextlib.redirect_stdout(out):
+                code = taglookup.main()
+            text = out.getvalue()
+            self.assertEqual(code, 1)
+            self.assertIn("strong", text)
+            self.assertIn("grey hair", text)
+            self.assertIn("not a tag", text)
+            self.assertIn("silver hair", text)
+            self.assertTrue(Path(cache).exists())
+
+            off = str(Path(tmp) / "no-snapshot.json")
+            with mock.patch.object(taglookup, "CACHE", cache), \
+                    mock.patch.object(taglookup, "SNAPSHOT", off), \
+                    mock.patch.object(urllib.request, "urlopen",
+                                      mock.Mock(side_effect=AssertionError("cache miss"))), \
+                    mock.patch.object(sys, "argv", ["taglookup.py", "--audit", "grey hair"]), \
+                    contextlib.redirect_stdout(io.StringIO()) as second:
+                self.assertEqual(taglookup.main(), 0)
+            self.assertIn("strong", second.getvalue())
+
 
 class CheckPromptTests(unittest.TestCase):
     def run_check(self, prompt, argv=()):
@@ -356,6 +462,24 @@ class CheckPromptTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()) as out:
             code = check_prompt.main()
         return code, out.getvalue()
+
+    def test_character_note_reads_the_shipped_list(self):
+        code, out = self.run_check(
+            "safe, 1girl, solo, hatsune miku, vocaloid, blonde hair, looking at viewer")
+        self.assertEqual(code, 0)
+        self.assertIn("beside the character `hatsune miku`", out)
+        code, out = self.run_check(
+            "safe, 1girl, solo, hatsune miku, vocaloid, blonde hair, short hair, looking at viewer")
+        self.assertIn("`blonde hair`, `short hair`", out)
+        code, out = self.run_check("safe, 1girl, solo, hatsune miku, vocaloid, looking at viewer")
+        self.assertNotIn("beside the character", out)
+        code, out = self.run_check("safe, 1girl, solo, grey hair, looking at viewer")
+        self.assertNotIn("beside the character", out)
+
+    def test_character_flag_covers_an_unlisted_name(self):
+        code, out = self.run_check(
+            "safe, 1girl, solo, my own oc, grey hair", ("--character", "my own oc"))
+        self.assertIn("beside the character `my own oc`", out)
 
     def test_clean_prompt_passes(self):
         code, out = self.run_check(
@@ -395,6 +519,48 @@ class CheckPromptTests(unittest.TestCase):
             r"score_7, safe, 1girl, solo, amatsukaze \(kancolle\), (long hair:1.4), ›_‹")
         self.assertEqual(code, 0)
         self.assertNotIn("parenthesis", out)
+
+    def test_a_written_feature_beside_a_named_character_is_a_note(self):
+        code, out = self.run_check(
+            "masterpiece, best quality, safe, 1girl, solo, hatsune miku, vocaloid, standing, "
+            "looking at viewer. Hatsune Miku from Vocaloid has short blonde hair and red eyes.")
+        self.assertEqual(code, 0)
+        self.assertIn("blonde hair", out)
+        self.assertIn("overrides", out)
+        self.assertNotIn("`hatsune miku` is a tag", out)
+
+    def test_a_feature_in_the_tag_block_by_a_named_character_is_a_note(self):
+        code, out = self.run_check(
+            "score_7, safe, 1girl, solo, fern, sousou no frieren, purple hair, standing. "
+            "Fern from Sousou no Frieren stands on a hill.")
+        self.assertEqual(code, 0)
+        self.assertIn("purple hair", out)
+
+    def test_a_tag_repeated_in_the_prose_is_a_note(self):
+        code, out = self.run_check(
+            "score_7, safe, 2girls, cat, wooden table, standing. "
+            "A cat sleeps on the table and the room is quiet.")
+        self.assertEqual(code, 0)
+        self.assertIn("`cat` is a tag", out)
+
+    def test_bloat_nested_and_long_sentences_are_named(self):
+        code, out = self.run_check(
+            "score_7, safe, 2girls, while the girl on the left, who has short black hair and is wearing "
+            "a white blouse, is sitting at a wooden table and holding a teacup with steam rising from it, "
+            "and the girl on the right, who has long blonde hair in a ponytail, is standing behind the "
+            "table looking at the viewer, award-winning composition, soft bokeh")
+        self.assertEqual(code, 0)
+        self.assertIn("nests a second relation", out)
+        self.assertIn("over 40 words", out)
+        self.assertIn("award-winning", out)
+        self.assertIn("soft bokeh", out)
+
+    def test_pure_prose_prompt_gets_no_duplicate_notes(self):
+        code, out = self.run_check(
+            "score_7, safe, 2girls, cafe interior. Mina sits at a wooden table on the left. "
+            "Mina wears a white blouse and a black pleated skirt. Yuki stands on the right.")
+        self.assertEqual(code, 0)
+        self.assertNotIn("is a tag and appears in the prose", out)
 
     def test_scenes_reports_each_name(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -443,7 +609,7 @@ class CliInputTests(unittest.TestCase):
             with mock.patch.object(sys, "argv", argv), \
                     contextlib.redirect_stderr(io.StringIO()) as stderr:
                 code = render.main()
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 2)
         self.assertIn("no scene named ['nope']", stderr.getvalue())
         self.assertIn("available names", stderr.getvalue())
 
@@ -453,7 +619,7 @@ class CliInputTests(unittest.TestCase):
             with mock.patch.object(sys, "argv", ["render.py", "--scenes", str(missing)]), \
                     contextlib.redirect_stderr(io.StringIO()) as stderr:
                 code = render.main()
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 2)
         self.assertIn("cannot read", stderr.getvalue())
         self.assertIn("Fix:", stderr.getvalue())
 
@@ -503,7 +669,7 @@ class ContactSheetTests(unittest.TestCase):
 
 class AssetTests(unittest.TestCase):
     def test_assets_match_builder(self):
-        shipped = sorted((ROOT / "assets").glob("*.json"))
+        shipped = sorted((ROOT / "assets").glob("anima-*.json"))
         self.assertTrue(shipped, "no graphs in assets/")
         expected = {
             "anima-turbo.txt2img.json": render.build_graph(

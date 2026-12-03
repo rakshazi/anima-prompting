@@ -1,6 +1,6 @@
 # Multi-character scenes
 
-Two people are reliable, three are workable, four break the frame. The count tag, one sentence per person and a reading-order placement do most of the work. The evidence is the five multi-character probes, same seed 424242, 1024x1024, 10 steps, CFG 1.0.
+Five named characters with a position and a feature each is reliable on Base with one sentence per person, and the count tag plus reading-order placement do most of the work. The evidence is two sweeps: the five multi-character probes at seed 424242, 1024x1024, 10 steps, CFG 1.0 on turbo v1.2, and the three-to-five-character sweep on base v1.0 at 24 steps, CFG 4.5, five seeds each.
 
 ## Count tags
 
@@ -18,6 +18,8 @@ The tested two-girl prompt, exact:
 masterpiece, best quality, score_7, safe, 2girls, standing in a park. The girl on the left has short silver hair and a white dress. The girl on the right has long black hair and a red dress. Both look at the viewer.
 ```
 
+The run used `silver hair`, which has no Danbooru page. The canonical tag is `grey hair` (1.07M posts); both render the same silver, so a new prompt takes `grey hair`.
+
 The left girl came back with a short silver bob and a white dress, the right girl with long black hair and a red dress, and the two faces were distinct. The same prompt as a tag list:
 
 ```
@@ -25,6 +27,8 @@ masterpiece, best quality, score_7, safe, 2girls, silver hair, black hair, white
 ```
 
 came back with the two girls and the two dresses, and the pairing swapped: silver and white landed on the right girl, black and red on the left. The count and the items arrived; the binding did not. A tag list has no grammar for "the left girl owns the silver hair".
+
+The same scene as a long tag list, as long prose and as a hybrid is measured in [Prose for the 0.6B encoder](references/core.md#prose-for-the-06b-encoder): across five seeds the tag list swapped the owners on every frame, the prose bound them on every frame, and the hybrid did both and duplicated the one object that was named twice.
 
 The rule follows: **one sentence per character, in reading order, with the placement word inside the sentence.** Repeat the placement in every sentence. "The girl on the left has short silver hair and a white dress. The girl on the right has long black hair and a red dress. Both look at the viewer." The last sentence is optional and useful when both share a gaze or an action.
 
@@ -69,18 +73,21 @@ An interaction needs a subject, a verb and an object, and both bodies named:
 
 That frame delivered two girls holding hands in the park, and both read as near-clones: same black hair, same jeans, same tee. The action landed, the identity did not, because the prompt named no features. Add the per-person packet before the interaction clause.
 
-For a carry, a hug, a dance or a fight, name who does what: "the taller girl carries the shorter one in her arms", "the left girl hugs the right girl from behind". Possessive limbs are the failure point: a hand that belongs to nobody lands on the wrong body. See `references/adult.md`, "Acts and geometry" for the same rule under contact.
+For a carry, a hug, a dance or a fight, name who does what: "the taller girl carries the shorter one in her arms", "the left girl hugs the right girl from behind". Possessive limbs are the failure point: a hand that belongs to nobody lands on the wrong body. See [Acts and geometry](references/adult.md#acts-and-geometry) for the same rule under contact.
 
-## The ceiling
+## How far the count goes
 
-| People | Result |
-|---|---|
-| 1 | reliable |
-| 2 | reliable with per-person sentences |
-| 3 | works with three sentences and three distinct outfits (tested) |
-| 4 or more | the canvas runs out: bodies crop, actions vanish, faces clone |
+The five-seed sweep on Base (v1.0, 24 steps, CFG 4.5, 1024x1024), a park standing scene, one sentence per girl with her position, hair, eyes and outfit, plus one or two interaction clauses:
 
-The three-person limit appeared again in the adult sweep: a three-person act frame kept two torsos and two actions, and the third sat outside the canvas. When a scene needs four people, split it into two frames or widen the canvas and accept smaller bodies.
+| People | Bodies | Positions | Features bound | Interaction |
+|---|---|---|---|---|
+| 3 | 5 of 5 | 5 of 5 | 5 of 5 | the hug landed 5 of 5 |
+| 4 | 5 of 5 | 5 of 5 | 5 of 5 | the hug 5 of 5; the second action, a photo taken with a phone, on two of five |
+| 5 | 5 of 5 | 5 of 5 | 5 of 5 | the hug 5 of 5; the second action, the basket shown to the far right girl, on some seeds |
+
+The earlier ceiling, four bodies cropped and faces cloned, came from a short prompt on Turbo with no packet per person. The count holds to five when every girl gets her own sentence with her position and her features, and the model is Base. The second interaction clause is the fragile one: its prop decides, so a phone in hand or a basket held toward someone survives better than a verb alone.
+
+The adult sweep still hit a wall at three bodies in a physical act, which is the harder case: a three-person act frame kept two torsos and two actions, and the third sat outside the canvas. For a scene above five people, or a physical tangle of three or more, split it into two frames or widen the canvas and accept smaller bodies.
 
 ## Failure table
 
@@ -93,4 +100,4 @@ The three-person limit appeared again in the adult sweep: a three-person act fra
 | Swapped pairing | tag order used as a left/right cue | move the pairing into prose and repeat the placement word |
 | Cloned pair | count plus action, no features | add the per-person packet before the action clause |
 
-For a character who must stay identical across frames, a character LoRA is the stronger tool; see `references/loras.md`. For placement and frame edges, see `references/composition.md`.
+For a character who must stay identical across frames, a character LoRA is the stronger tool; see [references/loras.md](references/loras.md). For placement and frame edges, see [references/composition.md](references/composition.md).

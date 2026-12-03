@@ -8,15 +8,23 @@ It covers a single character, a two-girl or three-girl scene, artist and medium 
 
 ## Tested means a local render
 
-Every claim in this repo comes from frames rendered on ComfyUI 0.47.0 with `anima-turbo-v1.2`, `anima-turbo-v1.2b`, `anima-base-v1.0` and the official Turbo, Highres/Aesthetic Boost and RL LoRAs where the table says so, and read by eye. The default is 10 steps, CFG 1.0, `er_sde` / `simple`; the settings probes vary steps, CFG and sampler, and a table states the settings when they differ from that default. The probe ids in the reference tables (`t1`, `b4`) point at those frames. Prompt effects are seed sweeps, n=3 for a wording nit and n=5 for a new setting, model, LoRA or rule. Card claims that could not be tested on this box, mainly the Aesthetic settings, are labelled `card`.
+Every claim in this repo comes from frames rendered on ComfyUI 0.47.0 with `anima-turbo-v1.2`, `anima-turbo-v1.2b`, `anima-base-v1.0` and the official Turbo, Highres/Aesthetic Boost and RL LoRAs where the table says so, and read by eye. The default is 10 steps, CFG 1.0, `er_sde` / `simple`; the settings probes vary steps, CFG and sampler, and a table states the settings when they differ from that default. The probe ids in the reference tables (`t1`, `b4`) point at those frames. Prompt effects are seed sweeps, n=3 for a wording nit and n=5 for a new setting, model, LoRA or rule. Card claims that could not be tested on this box, mainly the Aesthetic settings, are labelled `card`. The character-identity, long-prompt and tag-strength sweeps ran on turbo v1.2 at 10 steps, CFG 1.0, 1024x1024; the three-to-five-character and bloated-prompt sweeps ran on `anima-base-v1.0` at 24 steps, CFG 4.5, because a prompt comparison belongs on Base.
+
+## Three prompt rules that cost a render to learn
+
+- **Identity lives in the character tag.** `hatsune miku, vocaloid` alone drew the right girl on 5 seeds of 5. Her real features added to it changed nothing. A wrong feature replaced her on 5 of 5, as tags and as prose. So the skill never invents a canon feature, and `check_prompt.py` flags one beside a named character.
+- **Length is fine, binding is not.** A 25-tag cafe scene swapped the owners of the hair and the outfits on 5 seeds of 5. The same fifteen facts as twelve caveman sentences bound every feature to the right girl on 5 of 5. Tags carry the nouns, sentences carry the ownership, and the hybrid does both.
+- **A tag is only a tag when the dataset taught it.** `grey hair` has 1,074,620 posts and `silver hair` has none, and the prompt that needs silver hair wants the first. `assets/tagcounts.json` ships a dated count for every tag the skill lists, and `taglookup.py --audit` checks a whole prompt in one command.
 
 ## What's inside
 
 | File | What it holds |
 |---|---|
 | `SKILL.md` | the model, the mental model, settings, prompt architecture, workflow, brief routing |
-| `references/core.md` | tag language, spelling, block order, quality and ratings, artists, weights, dataset tags, traps, identity |
-| `references/tags.md` | the offline vocabulary by group, and the live lookup commands |
+| `references/routes.md` | the brief-to-route table: one row per kind of ask, with the file and section that answers it |
+| `references/model-card.md` | the official card distilled: versions, settings, the quoted prompting rules, dataset tags, natural-language tips, limitations, finetuning |
+| `references/core.md` | tag language, spelling, block order, quality and ratings, artists, weights, dataset tags, traps, tag strength, identity, prose for the encoder |
+| `references/tags.md` | the bare vocabulary by group, the alias and ambiguity corrections, the lookup and the audit commands |
 | `references/composition.md` | camera, lens, pose tags, light, background construction, design sheets, 4koma |
 | `references/multi-character.md` | count tags, per-person sentences, reading order, the bleed rule, the ceiling |
 | `references/styles.md` | the quality dial, the 1.2 no-quality default, `anime coloring`, a nine-artist index, medium tags, era, dataset routes, eight tested recipes, the print trap |
@@ -32,7 +40,7 @@ Every claim in this repo comes from frames rendered on ComfyUI 0.47.0 with `anim
 | `scripts/check_prompt.py` | prompt lint for tag form, ratings, counts and parentheses |
 | `scripts/snapshot_schema.py` | regenerates the object_info fixture after a ComfyUI upgrade |
 | `scripts/contact_sheet.py` | labelled thumbnail grid for a batch |
-| `scripts/taglookup.py` | live Danbooru lookup with an offline fallback |
+| `scripts/taglookup.py` | Danbooru lookup, the shipped post-count snapshot, the tag-block audit and the Gelbooru spelling check |
 | `tests/test_scripts.py` | offline graph, edit, size, schema, prompt check, upload and asset tests |
 | `tests/test_live.py` | schema validation against a live ComfyUI, skipped when none answers |
 | `tests/fixtures/object_info.json` | the committed input/enum schema the offline tests compare against |
@@ -40,12 +48,14 @@ Every claim in this repo comes from frames rendered on ComfyUI 0.47.0 with `anim
 | `assets/anima-turbo-lora.txt2img.json` | the same graph with one model-only LoRA |
 | `assets/anima-turbo-img2img.json`, `assets/anima-turbo-inpaint.json` | the two edit graphs |
 | `assets/tagcheck.txt` | the dated tag lookup receipt behind `references/tags.md` |
+| `assets/characters.txt` | the 1,000 strongest Danbooru character tags, read by `check_prompt.py` to spot a written feature beside a canon character |
+| `assets/tagcounts.json` | the dated Danbooru and Gelbooru post counts for every tag in `references/tags.md` and every canonical form it recommends, read before the API |
 | `examples/scenes.json` | a three-scene batch a clone can run |
 | `examples/README.md`, `examples/prompts.json` | six same-seed pairs, both prompts per pair |
 | `examples/*.webp` | the twelve gallery frames, CC0 |
 | `evals/lint.py` | body budget, reference map, anchor resolution, repeated literals, host paths |
 | `evals/trigger-queries.json` | queries that should and should not activate the skill |
-| `evals/evals.json` | nine cases with observable assertions |
+| `evals/evals.json` | fourteen cases with observable assertions |
 | `LICENSE`, `LICENSES/`, `REUSE.toml` | the mixed licence and its per-path mapping |
 
 ## Examples
@@ -93,7 +103,9 @@ For a render, ComfyUI needs the three Anima files. `references/comfyui-install.m
 - The Sakura Pastel LoRA by its CivitAI author (model 3018493), used for the measured strength band.
 - The official Turbo, Highres/Aesthetic Boost and RL LoRAs by CircleStone Labs (CivitAI models 2560840, 2540444 and 2583128), used for the official LoRA table.
 - The Greg Rutkowski Style LoRA by CircleStone Labs (CivitAI model 2536147), whose card supplies the training recipe.
-- Prompting research: the MIT `Volnovik/anima-prompting` skill, CivitAI article 33857 ("Anima Generation Guide: Part 4, Prompting") and the Anima model card. Ideas only.
+- Prompting research: the MIT `Volnovik/anima-prompting` skill, CivitAI article 33857 ("Anima Generation Guide: Part 4, Prompting") and the Anima model card. Ideas only. The long-prompt, character-identity, tag-strength and Base-comparison sweeps came from that conversation, and each one was re-measured here.
+- Post-count snapshot: generated from the Danbooru API on 2026-12-03 (`assets/tagcounts.json`), tag data WTFPL.
+- Spelling cross-check: Gelbooru's autocomplete endpoint, 434 tag names probed on 2026-12-03. 351 of the 399 comparable names carry posts on both sites, 7 exist only on Gelbooru (`wink` is the big one, 115k) and 1 only on Danbooru (`looking away`); `taglookup.py --both` reports both counts and the spelling to use.
 - ComfyUI by the ComfyUI project and its contributors.
 
 ## Licence

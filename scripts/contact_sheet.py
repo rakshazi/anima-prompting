@@ -44,7 +44,7 @@ def main():
     missing = [str(path) for path in args.images if not path.is_file()]
     if missing:
         print(f"fail: no such image {missing[0]} Fix: check the paths or the glob", file=sys.stderr)
-        return 1
+        return 2
     out = sheet(args.images, args.out, args.cols, args.cell, args.quality)
     print(f"{out} {len(args.images)} frames {out.stat().st_size // 1024} KB")
     return 0

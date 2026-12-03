@@ -122,5 +122,29 @@
   {
     "query": "inpaint this photo of my living room to remove a chair",
     "should_trigger": false
+  },
+  {
+    "query": "my anima render of hatsune miku came out with the wrong hair colour, what went wrong?",
+    "should_trigger": true
+  },
+  {
+    "query": "is silver hair a real danbooru tag, or should I use grey hair in an anima prompt?",
+    "should_trigger": true
+  },
+  {
+    "query": "my long anima prompt loses half the details in a two-girl scene, how do I fix it?",
+    "should_trigger": true
+  },
+  {
+    "query": "rewrite this bloated anima prompt, it is full of cinematic mood words",
+    "should_trigger": true
+  },
+  {
+    "query": "how many characters can anima render in one frame with their positions?",
+    "should_trigger": true
+  },
+  {
+    "query": "write a description of this painting for a museum label",
+    "should_trigger": false
   }
 ]

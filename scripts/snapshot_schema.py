@@ -55,7 +55,7 @@ def main():
         return 0
     except comfy.Fail as error:
         print(f"fail: {error}", file=sys.stderr)
-        return 1
+        return 2
 
 
 if __name__ == "__main__":

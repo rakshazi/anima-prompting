@@ -8,7 +8,23 @@ The adult block used for every solo frame in this reference, exact:
 masterpiece, best quality, score_7, explicit, 1girl, solo, adult, cat girl, white hair, bob cut, white animal ears, blue eyes, fluffy white tail, completely nude,
 ```
 
-Append the act clause after the block. `adult` and `explicit` set the register; `completely nude` is the clothing clause and moves when the act needs it to. The quality prefix sets the modern glossy look, which matters for the retro and monochrome registers below.
+Append the act clause after the block. `adult` and `explicit` set the register; `completely nude` is the clothing clause and moves when the act needs it to. The quality prefix sets the modern glossy look, which matters for the retro and monochrome registers below. The camera travels with the act clause: the tested rows below each carry their own, and the block alone has none.
+
+The block is the string those frames were rendered from, and three of its clauses have no Danbooru page: `adult`, `white animal ears` and `fluffy white tail`. They render as written because the encoder reads the words. A new prompt takes the canonical forms and passes the audit gate:
+
+| Phrase in this reference | Posts | Canonical form | Posts |
+|---|---|---|---|
+| `adult` | 0 | keep it: the register word, 0 posts on purpose | 0 |
+| `white animal ears` | 0 | `animal ears` | 1.84M |
+| `fluffy white tail` | 0 | `cat tail` | 231k |
+| `lying on back` | 0 | `lying, on back` | 648k, 373k |
+| `legs spread` | 0 | `spread legs` | 364k |
+| `two fingers inside pussy` | 0 | `fingering` | 49k |
+| `knuckles visible` | 0 | drop it, or `fingers` in the prose | - |
+| `penis inside` | 0 | `sex`, with both the shaft and the opening in frame | 413k |
+| `full bodies` | 0 | `full body` | 1.35M |
+
+When the tested phrase is what you want, declare it: `python3 scripts/taglookup.py --audit prompt.txt --allow adult` accepts the register word, and `--allow` repeats for every phrase you keep on purpose.
 
 ## The explicitness rule
 
@@ -199,7 +215,7 @@ One short all-caps word or one symbol per frame, one bubble, 1024 square. Longer
 
 ## Multi-person
 
-Two bodies are the reliable unit, and the per-person rule from `references/multi-character.md` applies here word for word. Each person needs hair, eyes, build and outfit, and each contact needs an owner.
+Two bodies are the reliable unit, and the per-person rule from [references/multi-character.md](references/multi-character.md) applies here word for word. Each person needs hair, eyes, build and outfit, and each contact needs an owner.
 
 - **Possessive limbs:** "his hand on her hip", "her legs around his waist". A hand with no owner lands on the wrong body.
 - **Contact points:** name where the bodies touch and what is inside what. `standing carry` worked because the arms and the legs each had a destination.
@@ -208,11 +224,11 @@ Two bodies are the reliable unit, and the per-person rule from `references/multi
 - **Tribadism:** `legs intertwined, pussies pressed together, from side, full bodies` read the contact; the bare tag `tribadism, scissoring` produced two girls lying together with a vague hip contact.
 - **Double penetration:** `1girl, 2boys, double penetration, spitroast, full bodies, from side` at 1536x864 still cropped the front man. Two actions are the practical maximum; name the one that must read.
 
-The non-explicit structure, the reading order and the bleed rule are in `references/multi-character.md`.
+The non-explicit structure, the reading order and the bleed rule are in [references/multi-character.md](references/multi-character.md).
 
 ## Editing an explicit frame
 
-The edit route in `references/editing.md` works on adult frames. Two edits were tested at 768x1152, denoise 1.0, grow 6.
+The edit route in [references/editing.md](references/editing.md) works on adult frames. Two edits were tested at 768x1152, denoise 1.0, grow 6.
 
 | Change | Route | Result |
 |---|---|---|
@@ -224,7 +240,7 @@ A garment that is part of a set reasserts itself in a local inpaint: the matchin
 
 ## LoRA interplay
 
-A style LoRA at 0.8 with and without its trigger, on the same solo act and seed: both frames kept the anatomy, the cat ears, the tail and the face. The trigger `skrpastel` changed the rendering subtly at this size, while the LoRA's pastel palette did not break the explicit content. The wiring is the model-only chain in `references/loras.md`; a style LoRA does not need a CLIP node.
+A style LoRA at 0.8 with and without its trigger, on the same solo act and seed: both frames kept the anatomy, the cat ears, the tail and the face. The trigger `skrpastel` changed the rendering subtly at this size, while the LoRA's pastel palette did not break the explicit content. The wiring is the model-only chain in [references/loras.md](references/loras.md); a style LoRA does not need a CLIP node.
 
 No anatomy LoRA was installed on this box, so the clothed-versus-nude leak reported for other models is untested here. The wiring rule still holds: put an anatomy LoRA on the model branch, run a same-seed A/B at 0.6 and 0.8, and check the clothed register separately from the nude one. When a LoRA is trained for a clothed register, its nude bias is the risk; when it is trained nude, fabric is the risk.
 
@@ -247,6 +263,7 @@ The 51-frame adult sweep used one identity packet and one seed, and the cat girl
 | monochrome frame stays in colour | `monochrome` alone is weak | add `greyscale` and a weight |
 | retro frame stays glossy | the quality prefix and score tag set the modern look | drop `masterpiece, best quality, score_7`, add the era tag or a LoRA |
 | pillow act does not read | the model treats a pillow as furniture | use a toy with a visible contact, or crop to the hips |
+| fingertips melt into the labia | the contact has no defined shape at 1024 | `spread labia with fingers`, a `close-up`, or move the hand to the thigh |
 | partner is a headless torso | the partner is outside the frame budget | landscape, `full bodies visible`, or accept the crop |
 | double penetration loses a body | three bodies exceed the canvas | 1536x864, one penetration, a second frame |
 | tribadism contact is vague | the tag names a category, no geometry | `legs intertwined, pussies pressed together, from side` |

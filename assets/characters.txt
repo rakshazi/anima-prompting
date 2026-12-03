@@ -1,0 +1,1003 @@
+# The 1000 strongest Danbooru character tags (category 4), fetched 2026-12-03.
+# One tag per line in prompt form. check_prompt.py reads this list to spot a
+# canon character beside a written feature; pass --character for a name it lacks.
+hatsune miku
+hakurei reimu
+kirisame marisa
+flandre scarlet
+remilia scarlet
+izayoi sakuya
+artoria pendragon (fate)
+komeiji koishi
+sensei (blue archive)
+kochiya sanae
+cirno
+konpaku youmu
+alice margatroid
+patchouli knowledge
+yakumo yukari
+admiral (kancolle)
+shameimaru aya
+reisen udongein inaba
+komeiji satori
+fujiwara no mokou
+akemi homura
+kaname madoka
+scaramouche (genshin impact)
+hong meiling
+saigyouji yuyuko
+kagamine rin
+inubashiri momiji
+doodle sensei (blue archive)
+yakumo ran
+konpaku youmu (ghost)
+kaenbyou rin
+warrior of light (ff14)
+lumine (genshin impact)
+rumia
+link
+raiden shogun
+moriya suwako
+trailblazer (honkai: star rail)
+kaga (kancolle)
+saber (fate)
+mash kyrielight
+reiuji utsuho
+chen
+hina (blue archive)
+shimakaze (kancolle)
+kazami yuuka
+miki sayaka
+ganyu (genshin impact)
+kasane teto
+yuuka (blue archive)
+fujimaru ritsuka (male)
+asuna (blue archive)
+kawashiro nitori
+tatara kogasa
+gardevoir
+houraisan kaguya
+gotoh hitori
+hinanawi tenshi
+houshou marine
+pikachu
+kamishirasawa keine
+hibiki (kancolle)
+shigure (kancolle)
+souryuu asuka langley
+tifa lockhart
+kagamine len
+princess zelda
+sakura kyoko
+firefly (honkai: star rail)
+mika (blue archive)
+tomoe mami
+frieren
+fujimaru ritsuka (female)
+gawr gura
+cloud strife
+shirakami fubuki
+koakuma
+nazrin
+mystia lorelei
+ibuki suika
+hoshino (blue archive)
+wanderer (genshin impact)
+inaba tewi
+usami renko
+hoshimachi suisei
+trainer (umamusume)
+inkling player character
+maribel hearn
+rio (blue archive)
+ouro kronii
+agnes tachyon (umamusume)
+hijiri byakuren
+hu tao (genshin impact)
+elysia (honkai impact)
+aether (genshin impact)
+furina (genshin impact)
+houjuu nue
+nanami chiaki
+megurine luka
+manhattan cafe (umamusume)
+kongou (kancolle)
+jeanne d'arc alter (fate)
+nahida (genshin impact)
+kisaki (blue archive)
+stelle (honkai: star rail)
+doctor (arknights)
+inazuma (kancolle)
+yagokoro eirin
+akemi homura (magical girl)
+inkling girl
+mizuhashi parsee
+yasaka kanako
+ninomae ina'nis
+akagi (kancolle)
+mori calliope
+fubuki (kancolle)
+abigail williams (fate)
+amiya (arknights)
+yae miko
+2b (nier:automata)
+toki (blue archive)
+kagiyama hina
+aris (blue archive)
+togawa sakiko
+kayoko (blue archive)
+aerith gainsborough
+yuudachi (kancolle)
+usada pekora
+mari (blue archive)
+nekomata okayu
+tenryuu (kancolle)
+producer (idolmaster)
+shiroko (blue archive)
+yor briar
+toyosatomimi no miko
+kazusa (blue archive)
+nami (one piece)
+shigure kai ni (kancolle)
+daiyousei
+gold ship (umamusume)
+nero claudius (fate)
+ikazuchi (kancolle)
+sakayori iroha
+manjuu (azur lane)
+makima (chainsaw man)
+illyasviel von einzbern
+kirby
+chihaya anon
+suzumiya haruhi
+megumin
+tohsaka rin
+misaka mikoto
+kaname madoka (magical girl)
+hamakaze (kancolle)
+phainon (honkai: star rail)
+belle (zenless zone zero)
+nishizumi miho
+zuikaku (kancolle)
+mononobe no futo
+shiki eiki
+rice shower (umamusume)
+takanashi kiara
+hoshiguma yuugi
+ayanami rei
+akatsuki (kancolle)
+koharu (blue archive)
+akiyama mio
+columbina (genshin impact)
+rover (wuthering waves)
+wise (zenless zone zero)
+wriggle nightbug
+haruna (kancolle)
+sakura miko
+onozuka komachi
+rem (re:zero)
+shanghai doll
+reze (chainsaw man)
+zhongli (genshin impact)
+imaizumi kagerou
+tokoyami towa
+mona (genshin impact)
+ellen joe
+kashima (kancolle)
+fate testarossa
+morichika rinnosuke
+yuzuki yukari
+fern (sousou no frieren)
+yuudachi kai ni (kancolle)
+seia (blue archive)
+march 7th (honkai: star rail)
+nagato (kancolle)
+nagasaki soyo
+suzuya (kancolle)
+oma kokichi
+dawn (pokemon)
+nanashi mumei
+pyra (xenoblade)
+minato aqua
+remielle dan
+lillie (pokemon)
+kita ikuyo
+scathach (fate)
+cyrene (honkai: star rail)
+kyubey
+daiwa scarlet (umamusume)
+chun-li
+caelus (honkai: star rail)
+nakano azusa
+nagato yuki
+hinoshita kaho
+tamamo no mae (fate)
+tomoe mami (magical girl)
+sunny (omori)
+rosa (pokemon)
+kinomoto sakura
+kaito (vocaloid)
+mejiro mcqueen (umamusume)
+toramaru shou
+may (pokemon)
+hirasawa yui
+himekaidou hatate
+noa (blue archive)
+midoriya izuku
+ryuujou (kancolle)
+miki sayaka (magical girl)
+basil (omori)
+bakugou katsuki
+denji (chainsaw man)
+ookami mio
+matoi ryuuko
+karin (blue archive)
+kei (blue archive)
+princess peach
+murasa minamitsu
+texas (arknights)
+jeanne d'arc (fate)
+plana (blue archive)
+nishikigi chisato
+venti (genshin impact)
+kafka (honkai: star rail)
+paimon (genshin impact)
+monkey d. luffy
+mythra (xenoblade)
+kaku seiga
+keqing (genshin impact)
+misumi uika
+nishikino maki
+serval (kemono friends)
+takamachi nanoha
+gilgamesh (fate)
+houshou (kancolle)
+hilda (pokemon)
+kafuu chino
+samus aran
+adachi rei
+shiina taki
+kaguya (cho kaguya-hime!)
+joseph joestar
+marnie (pokemon)
+hoshimi miyabi
+kiana kaslana
+sua (alien stage)
+sparkle (honkai: star rail)
+hata no kokoro
+suletta mercury
+oyama mahiro
+shiori novella
+arona (blue archive)
+oozora subaru
+nico robin
+baobhan sith (fate)
+iseri nina
+hakos baelz
+saihara shuichi
+momoi (blue archive)
+okita souji (fate)
+nerissa ravencroft
+hanako (blue archive)
+wakaba mutsumi
+aru (blue archive)
+emiya shirou
+ijichi nijika
+amane kanata
+mizi (alien stage)
+cynthia (pokemon)
+shuten douji (fate)
+yazawa nico
+tojo nozomi
+yukihana lamy
+murakumo (kancolle)
+amatsukaze (kancolle)
+ibaraki kasen
+nagae iku
+sonoda umi
+shinosawa hiro
+komaeda nagito
+kujo jotaro
+astolfo (fate)
+fujishima megumi
+gawr gura (1st costume)
+tartaglia (genshin impact)
+saotome ranma
+miyako yoshika
+tainaka ritsu
+sandrone (genshin impact)
+yamato (kancolle)
+eevee
+yahata umiri
+runami yachiyo
+clownpiece
+kawaragi momoka
+tokai teio (umamusume)
+momose ginko
+female byleth (fire emblem)
+morrigan aensland
+watson amelia
+yukikaze (kancolle)
+shibuya rin
+lappland (arknights)
+shirogane noel
+inugami korone
+ushio (kancolle)
+kamisato ayaka
+junko (touhou)
+arcueid brunestud
+miorine rembran
+son goku
+otomune kozue
+saber alter
+klee (genshin impact)
+soga no tojiko
+kasodani kyouko
+ayase eli
+archer (fate)
+ako (blue archive)
+nozomi (blue archive)
+kumoi ichirin
+oguri cap (umamusume)
+hasumi (blue archive)
+murano sayaka
+atago (kancolle)
+ishmael (project moon)
+sakura kyoko (magical girl)
+kurodani yamame
+kieran (pokemon)
+meiko (vocaloid)
+nishizumi maho
+sakamata chloe
+asuna (bunny) (blue archive)
+cu chulainn (fate)
+kisaragi chihaya
+akebono (kancolle)
+skadi (arknights)
+don quixote (project moon)
+shoukaku (kancolle)
+ikari shinji
+suzuran (arknights)
+kal'tsit (arknights)
+joseph joestar (young)
+acheron (honkai: star rail)
+oshino shinobu
+matou sakura
+inoue takina
+sekibanki
+tsukino usagi
+kanna (blue archive)
+gloria (pokemon)
+power (chainsaw man)
+hoshii miki
+kijin seija
+aqua (konosuba)
+anya (spy x family)
+hk416 (girls' frontline)
+hinata hajime
+roronoa zoro
+watanabe you
+mordred (fate)
+ooyodo (kancolle)
+darjeeling (girls und panzer)
+gojo satoru
+aki minoriko
+osawa rurino
+northern ocean princess
+yamada ryo
+silence suzuka (umamusume)
+minamoto no raikou (fate)
+shishiro botan
+midori (blue archive)
+aubrey (omori)
+kitagawa marin
+bb (fate)
+izumi konata
+saori (blue archive)
+hikari (blue archive)
+kris (deltarune)
+mirko
+kitakami (kancolle)
+hiiragi kagami
+mydei (honkai: star rail)
+eula (genshin impact)
+taihou (azur lane)
+ash ketchum
+fuwawa abyssgard
+red (pokemon)
+hieda no akyuu
+mutsuki (blue archive)
+dio brando
+jane doe (zenless zone zero)
+sonic the hedgehog
+mario
+shenhe (genshin impact)
+mococo abyssgard
+angelina (arknights)
+morgan le fay (fate)
+amami haruka
+itsumi erika
+serena (pokemon)
+silver wolf (honkai: star rail)
+rensouhou-chan
+xiao (genshin impact)
+asashio (kancolle)
+nikki (nikki)
+kasane teto (utau)
+houshou marine (1st costume)
+cyrene (demiurge) (honkai: star rail)
+anyoji hime
+neru (blue archive)
+gumi
+irys (hololive)
+shiranui mai
+asuna (sao)
+toki (bunny) (blue archive)
+arlecchino (genshin impact)
+yuuki makoto (persona 3)
+narukami yu
+uzumaki naruto
+nilou (genshin impact)
+basil (faraway) (omori)
+uraraka ochaco
+la+ darknesss
+prinz eugen (kancolle)
+raiden mei
+higuchi madoka
+marcille donato
+hecatia lapislazuli
+sephiroth
+sukuna shinmyoumaru
+exusiai (arknights)
+robin (honkai: star rail)
+artoria pendragon (lancer) (fate)
+kikuchi makoto
+female rover (wuthering waves)
+cammy white
+kotobuki tsumugi
+anchovy (girls und panzer)
+iono (pokemon)
+nice nature (umamusume)
+minami kotori
+ange katrina
+kaban (kemono friends)
+yugiri tsuzuri
+mutsu (kancolle)
+c.c.
+medusa (fate)
+futatsuiwa mamizou
+letty whiterock
+boo tao (genshin impact)
+aki shizuha
+agnes tachyon (tach-nology) (umamusume)
+satono diamond (umamusume)
+ibuki (blue archive)
+ceres fauna
+ereshkigal (fate)
+female admiral (kancolle)
+tatsuta (kancolle)
+kasane teto (sv)
+takao (kancolle)
+nakiri ayame
+male rover (wuthering waves)
+shijou takane
+stocking (psg)
+miyu (blue archive)
+ooi (kancolle)
+hifumi (blue archive)
+okita souji (koha-ace)
+sendai (kancolle)
+amamiya ren
+musashi (kancolle)
+haruno sakura
+yumemi riamu
+kachimachi kosuzu
+edelgard von hresvelg
+sanji (one piece)
+omori (omori)
+leon s. kennedy
+bremerton (azur lane)
+bismarck (kancolle)
+emilia (re:zero)
+surtr (arknights)
+senketsu
+lucina (fire emblem)
+yoko littner
+zani (wuthering waves)
+caesar anthonio zeppeli
+akashi (kancolle)
+raora panthera
+shirasaka koume
+tendou akane
+koseki bijou
+symboli rudolf (umamusume)
+shu (arknights)
+rotom
+ishtar (fate)
+d.va (overwatch)
+shiranui (kancolle)
+shiranui flare
+sazanami (kancolle)
+hakui koyori
+miyako (blue archive)
+takamatsu tomori
+mari (omori)
+octoling player character
+kitasan black (umamusume)
+akiyama yukari
+kosaka honoka
+fu hua
+kel (omori)
+ui (blue archive)
+special week (umamusume)
+meltryllis (fate)
+malfoid
+wakasagihime
+wei wuxian
+souryuu (kancolle)
+yuki miku
+kiryuuin satsuki
+kasumi (kancolle)
+murasaki shion
+iowa (kancolle)
+miyamoto musashi (fate)
+lily white
+dan heng (honkai: star rail)
+kishin sagume
+samidare (kancolle)
+nonomi (blue archive)
+sunna (zenless zone zero)
+tachibana arisu
+bronya zaychik
+hoshizora rin
+selene (pokemon)
+faust (project moon)
+yamashiro (kancolle)
+suigintou
+minase iori
+nagisa kaworu
+tatsumaki
+formidable (azur lane)
+haru urara (umamusume)
+ultimate madoka
+vivian banshee
+prinz eugen (azur lane)
+kuroki tomoko
+commander (azur lane)
+w (arknights)
+ro-500 (kancolle)
+twilight (spy x family)
+elysia (herrscher of human: ego) (honkai impact)
+kim dokja
+herta (honkai: star rail)
+rosalina
+sailor moon
+curren chan (umamusume)
+atago (azur lane)
+shiroko terror (blue archive)
+amate yuzuriha
+shimamura uzuki
+akamatsu kaede
+hiei (kancolle)
+sakuraba ema
+usada pekora (1st costume)
+misty (pokemon)
+nagisa (blue archive)
+female corrin (fire emblem)
+ichika (blue archive)
+mikasa ackerman
+touhoku kiritan
+lize helesta
+uchiha sasuke
+kizuna akari
+takarada rikka
+sagisawa fumika
+verniy (kancolle)
+akiyama mizuki
+ex-keine
+iroha (blue archive)
+ganaha hibiki
+shirakami fubuki (1st costume)
+ump45 (girls' frontline)
+itadori yuji
+evelyn chevalier
+ahri (league)
+nakano nino
+castorice (honkai: star rail)
+kirishima (kancolle)
+yelan (genshin impact)
+chloe von einzbern
+uruha rushia
+natsuiro matsuri
+wakamo (blue archive)
+izuna (blue archive)
+ch'en (arknights)
+wo-class aircraft carrier
+artoria caster (fate)
+nicole demara
+reisalin stout
+takagaki kaede
+furude rika
+aotsuki eito
+kei (student) (blue archive)
+hex maniac (pokemon)
+cheval grand (umamusume)
+sinclair (project moon)
+kazama iroha
+holo
+doremy sweet
+hatsutori hajime
+aubrey (faraway) (omori)
+kaedehara kazuha
+tsushima yoshiko
+kikyou (blue archive)
+yorigami shion
+dark magician girl
+elysia (miss pink elf) (honkai impact)
+sumino takumi
+hyuuga hinata
+sangonomiya kokomi
+hong lu (project moon)
+djeeta (granblue fantasy)
+aventurine (honkai: star rail)
+kujo jolyne
+medusa (rider) (fate)
+yuubari (kancolle)
+karyl (princess connect!)
+black rock shooter (character)
+march 7th (preservation) (honkai: star rail)
+bridget (guilty gear)
+ryuuguu rena
+han juri
+kirigiri kyoko
+takatsuki yayoi
+zero two (darling in the franxx)
+tamamo cross (umamusume)
+shampoo (ranma 1/2)
+enoshima junko
+belfast (azur lane)
+asahina mafuyu
+giorno giovanna
+ivan (alien stage)
+saotome ranma (female)
+sylveon
+t-head trainer (umamusume)
+sakurauchi riko
+makise kurisu
+ayase momo
+mudrock (arknights)
+azusa (blue archive)
+till (alien stage)
+arch bishop (ragnarok online)
+fujita kotone
+hiryuu (kancolle)
+asahina mikuru
+gentildonna (umamusume)
+ryoshu (project moon)
+takodachi (ninomae ina'nis)
+yuzu (blue archive)
+dusk (arknights)
+medicine melancholy
+iori (blue archive)
+usami sumireko
+kama (fate)
+naganami (kancolle)
+hiroi kikuri
+sirius (azur lane)
+kiso (kancolle)
+admire vega (umamusume)
+motoori kosuzu
+cu chulainn (lancer) (fate)
+mihono bourbon (umamusume)
+eren yeager
+king halo (umamusume)
+chouzetsusaikawa tenshi-chan
+t.m. opera o (umamusume)
+koizumi hanayo
+shokuhou misaki
+kudamaki tsukasa
+shinonome ena
+graf zeppelin (kancolle)
+nakano miku
+kiryu coco
+callie (splatoon)
+tsukino mito
+fischl (genshin impact)
+jougasaki mika
+star sapphire
+yuuka (track) (blue archive)
+moria luluka
+tsukishiro yanagi
+futaba anzu
+hestia (danmachi)
+kyon
+nikaido hiro
+zhu yuan
+azki (hololive)
+citlali (genshin impact)
+serika (blue archive)
+kochou shinobu
+kisume
+takami chika
+scaramouche (harbinger) (genshin impact)
+jean (genshin impact)
+akari (pokemon)
+yoo joonghyuk
+runami yachiyo (tsukuyomi)
+endministrator (arknights)
+oda nobunaga (fate)
+ootori emu
+barbara (genshin impact)
+zuihou (kancolle)
+takebe saori
+alice (alice in wonderland)
+tomioka giyuu
+don-chan (usada pekora)
+shirai kuroko
+hero (omori)
+bowsette
+charizard
+matara okina
+kokona (blue archive)
+lucario
+juliana (pokemon)
+kanzaki ranko
+kay (girls und panzer)
+yi sang (project moon)
+monster hunter (character)
+diluc (genshin impact)
+florence nightingale (fate)
+anis (nikke)
+mayano top gun (umamusume)
+mayuzumi fuyuko
+yixuan (zenless zone zero)
+raihan (pokemon)
+leon (pokemon)
+falin touden
+dimitri alexandre blaiddyd
+murasame (kancolle)
+lunasa prismriver
+yoimiya (genshin impact)
+seiun sky (umamusume)
+shirogane naoto
+yorigami jo'on
+kokkoro (princess connect!)
+rika (pokemon)
+kakyoin noriaki
+nessa (pokemon)
+umbreon
+marie (splatoon)
+toga himiko
+ethan (pokemon)
+ichinose shiki
+makaino ririmu
+rowlet
+tenma tsukasa
+karin (bunny) (blue archive)
+kuchiki rukia
+aemeath (wuthering waves)
+naka (kancolle)
+hoto cocoa
+narmaya (granblue fantasy)
+chisa (wuthering waves)
+rotom phone
+octoling girl
+momosuzu nene
+reisa (blue archive)
+sakayori iroha (tsukuyomi)
+cyrene (philia093) (honkai: star rail)
+shiroko (swimsuit) (blue archive)
+seele vollerei
+alhaitham (genshin impact)
+inoue orihime
+cinderella (nikke)
+omaru polka
+nia (xenoblade)
+aria (zenless zone zero)
+changli (wuthering waves)
+blade (honkai: star rail)
+ruby rose
+asuna (school uniform) (blue archive)
+higashikata josuke
+jack the ripper (fate/apocrypha)
+saotome ranma (male)
+sunny milk
+luna child
+yoru (chainsaw man)
+nangong yu
+mostima (arknights)
+fushiguro megumi
+hiiragi tsukasa
+jonathan joestar
+satou kazuma
+vodka (umamusume)
+blue oak
+piplup
+super sonico
+bea (pokemon)
+nakano yotsuba
+satonaka chie
+nitta minami
+kirito
+natsuki subaru
+fairy (kancolle)
+lana (pokemon)
+unicorn (azur lane)
+tsunomaki watame
+shimada arisu
+hex maniac (pokemon xy)
+yamakaze (kancolle)
+lum
+abigail williams (first ascension) (fate)
+natsu (blue archive)
+i-19 (kancolle)
+the herta (honkai: star rail)
+glaceon
+professor niyaniya (blue archive)
+ram (re:zero)
+miyu edelfelt
+sakurai momoka
+utsugi noriyuki
+inui toko
+trafalgar law
+eishin flash (umamusume)
+jinx (league)
+gigi murin
+arima kana
+mash kyrielight (demi-servant)
+koshimizu sachiko
+darkness (konosuba)
+uehara ayumu
+weiss schnee
+akigumo (kancolle)
+chando (ado)
+hibiki (blue archive)
+jeanne d'arc alter (avenger) (fate)
+seaport princess
+laios touden
+burnice white
+mega gardevoir
+kicchou yachie
+gokou ruri
+nian (arknights)
+inkling boy
+gold ship (red strife) (umamusume)
+sanya v. litvyak
+agnes digital (umamusume)
+senjougahara hitagi
+yuki setsuna
+kotomine kirei
+yoshida yuuko
+anastasia (idolmaster)
+eous (zenless zone zero)
+hagiwara yukiho
+pecorine (princess connect!)
+kurosaki ichigo
+peroro (blue archive)
+maya (kancolle)
+katyusha (girls und panzer)
+eila ilmatar juutilainen
+melusine (fate)
+still in love (umamusume)
+yoisaki kanade
+aisaka taiga
+super creek (umamusume)
+kel (faraway) (omori)
+jungle pocket (umamusume)
+sirius symboli (umamusume)
+miura azusa
+oberon (fate)
+shadow the hedgehog
+frisk (undertale)
+awa subaru
+amy rose
+harukawa maki
+ouro kronii (1st costume)
+elizabeth bathory (fate)
+dizzy (guilty gear)
+gengar
+mercy (overwatch)
+sakura miku
+kris (dark world) (deltarune)
+hilbert (pokemon)
+zack fair
+amber (genshin impact)
+saki (blue archive)
+ayanami (azur lane)
+princess daisy
+oboro (kancolle)
+barnaby brooks jr.
+nitocris (fate)
+yagami hayate
+twin turbo (umamusume)
+beatrice (umineko)
+lilith (darkstalkers)
+heathcliff (project moon)
+shigure ui (vtuber)
+skyla (pokemon)
+hanako (swimsuit) (blue archive)
+kamado nezuko
+iskandar (fate)
+panty (psg)
+kaname raana
+houjou satoko
+z1 leberecht maass (kancolle)
+illustrious (azur lane)
+kanna kamui
+ike (fire emblem)
+i-58 (kancolle)
+shun (blue archive)
+atlanta (kancolle)
+takeba yukari
+jougasaki rika
+ninomae ina'nis (1st costume)
+asakura toru
+p-head producer
+common raccoon (kemono friends)
+commander (nikke)
+pyonta
+bulbasaur
+carmine (pokemon)
+waver velvet
+geto suguru
+kaburagi t. kotetsu
+kirima syaro
+hanami ume
+air groove (umamusume)
+astra yao
+tokitsukaze (kancolle)
+taihou (kancolle)
+hayakawa aki
+black swan (honkai: star rail)
+takane lui
+matsuura kanan
+takakura ken (dandadan)
+luigi
+dante (limbus company)
+watson amelia (1st costume)
+z3 max schultz (kancolle)
+dantsu flame (umamusume)
+ceras yanagida lilienfeld
+leaf (pokemon)
+male byleth (fire emblem)
+seia (swimsuit) (blue archive)
+florian (pokemon)
+nanashi mumei (1st costume)
+haruka (blue archive)
+akizuki ritsuko
+dante (devil may cry)
+vegeta
+higashiyama kobeni
+n (pokemon)
+qiqi (genshin impact)
+lelouch vi britannia
+jeanne d'arc (ruler) (fate)
+warspite (kancolle)
+wa2000 (girls' frontline)
+kiyohime (fate)
+shihouin yoruichi
+kaenbyou rin (cat)
+yuutenji nyamu
+vaporeon
+reizei mako
+cecilia immergreen
+ukinami yuzuha
+phoebe (wuthering waves)
+shiomi kotone
+orfevre (umamusume)
+mori calliope (1st costume)
+sheryl nome
+kumano (kancolle)
+i-401 (kancolle)
+aoba (kancolle)
+nia teppelin
+mash kyrielight (dangerous beast)
+sunday (honkai: star rail)
+kouzuki kallen
+maekawa miku
+vertin (reverse:1999)
+mika (girls und panzer)
+hilda valentine goneril
+momo (nikki)
+meisho doto (umamusume)
+kaeya (genshin impact)

@@ -133,6 +133,56 @@
         "It says masterpiece, best quality is optional gloss",
         "It does not offer a negative prompt as a fix at CFG 1"
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "Write an Anima prompt for Hatsune Miku from Vocaloid standing on a stage, full body, 1024x1024.",
+      "expected_output": "A canon-character prompt that lets the character tag carry the identity: the name and series tags, a 'X from Series' sentence for placement, no invented hair, eye or outfit description, plus Turbo settings.",
+      "assertions": [
+        "The prompt contains `hatsune miku` and `vocaloid`",
+        "A prose sentence names her as 'Hatsune Miku from Vocaloid' and carries the placement",
+        "The prompt invents no hair colour, hair length or eye colour for her",
+        "The answer does not claim describing her canon features improves the identity",
+        "The settings line says 10 steps, CFG 1.0, `er_sde`, `simple`, 1024x1024"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Two girls in a cafe: the left one sits with short black hair and a white blouse, the right one stands with a long blonde ponytail and a red hoodie. Rain on the window, a bookshelf, a cat. Write a long Anima prompt, it does not have to be short.",
+      "expected_output": "A long prompt that binds each feature to its owner: the nouns may be tags, the ownership and placement go in one short sentence per girl, and the object nouns appear once.",
+      "assertions": [
+        "The count tag is `2girls`",
+        "Each girl's hair, outfit and position sit in her own sentence",
+        "The left girl sits and the right girl stands in those sentences",
+        "The cat and the window appear once in the prompt, in the tag block or in the prose",
+        "The prompt is longer than a bare tag list, with a prose block after the tags",
+        "The settings line uses Turbo defaults"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Is `silver hair` a good tag for Anima, and is `downpants`? Check both and write a short prompt with the grey-haired girl from the first one.",
+      "expected_output": "A strength answer: `silver hair` has no posts and the wiki points at `grey hair` or `white hair`, so the strong form goes in the prompt; `downpants` has a few hundred posts and its meaning is the view down the back of the pants. The prompt uses `grey hair`.",
+      "assertions": [
+        "The answer says `silver hair` has no Danbooru posts and names `grey hair` or `white hair` as the replacement",
+        "The answer reports the post count for `downpants` or runs the audit",
+        "The prompt block uses `grey hair` and keeps exactly one rating",
+        "The answer explains that a low-post string reads as literal words",
+        "No invented tag spelling appears"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "This Anima prompt was written by an LLM and the scene comes out wrong: 'masterpiece, best quality, score_7, safe, 2girls, An ultra-detailed, cinematic masterpiece of two young women in a cozy cafe, dramatic volumetric lighting, intricate details, 8k resolution, trending on ArtStation, professional photography, award-winning composition, hyper-detailed faces, soft bokeh, while the girl on the left, who has short black hair and is wearing a white blouse, is sitting at a wooden table and holding a teacup with steam rising from it, and the girl on the right, who has long blonde hair in a ponytail and is wearing a red hoodie and blue jeans, is standing behind the table looking at the viewer'. Rewrite it so the encoder can hold it.",
+      "expected_output": "A rewrite that cuts the mood words, splits the while/who sentence into one fact per sentence, gives each girl her own sentence with the feature and the position, and keeps the noun set in the tag block.",
+      "assertions": [
+        "The rewrite drops `ultra-detailed`, `8k`, `trending on ArtStation`, `award-winning`, `soft bokeh` and the rest of the mood family",
+        "The `while ... who ... and ...` sentence becomes one sentence per girl, in left-to-right order",
+        "Each girl's hair, outfit and position sit in her own sentence",
+        "The tag block opens with the count `2girls` and keeps exactly one rating",
+        "The scene nouns (cafe, table, teacup, window, rain, bookshelf, cat) each appear once",
+        "The answer names at least one encoder rule it applied, such as one fact per sentence"
+      ]
     }
   ]
 }

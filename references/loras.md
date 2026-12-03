@@ -2,7 +2,7 @@
 
 Only Anima LoRAs belong here. An SDXL, Illustrious, Pony or Flux LoRA has different weight keys and a different base model, and it will not load into this graph. Check a file's header before you install it: an Anima LoRA carries `diffusion_model.*` keys with `.lora_A` and `.lora_B` pairs, and the Sakura Pastel probe file had 897 of them and no text-encoder tensors at all.
 
-Put the file in `ComfyUI/models/loras/`, then confirm the loader lists it. The download recipe is in `references/comfyui-install.md`.
+Put the file in `ComfyUI/models/loras/`, then confirm the loader lists it. The download recipe is in [references/comfyui-install.md](references/comfyui-install.md).
 
 ## Wiring
 
@@ -14,7 +14,7 @@ UNETLoader -> LoraLoaderModelOnly (20) -> LoraLoaderModelOnly (21) -> KSampler.m
 
 Each node takes `lora_name`, `strength_model` and `model`. There is no CLIP node in the chain. A `LoraLoader` clip node would fail on a file with no CLIP tensors, and an Anima LoRA's trigger word belongs in the prompt text anyway.
 
-The prompt carries the trigger. Put it at the front of the prompt, before the quality block, when the LoRA's card names one. Pass the file with `--lora NAME:STRENGTH`, repeatable and chained in CLI order; the flag and a render command are in `references/rendering.md`.
+The prompt carries the trigger. Put it at the front of the prompt, before the quality block, when the LoRA's card names one. Pass the file with `--lora NAME:STRENGTH`, repeatable and chained in CLI order; the flag and a render command are in [references/rendering.md](references/rendering.md).
 
 ## The measured band: Sakura Pastel v1
 
@@ -34,7 +34,7 @@ The trigger is a dial in this file. The style arrived without `skrpastel`; the w
 
 ## Official LoRAs
 
-CircleStone Labs ships four public Anima LoRAs on CivitAI. All are model-only files with no CLIP tensors. The install recipe is in `references/comfyui-install.md`, "A LoRA from CivitAI"; the render flags are in `references/rendering.md`, "Settings".
+CircleStone Labs ships four public Anima LoRAs on CivitAI. All are model-only files with no CLIP tensors. The install recipe is in [A LoRA from CivitAI](references/comfyui-install.md#a-lora-from-civitai); the render flags are in [Settings](references/rendering.md#settings).
 
 | LoRA | File | Strength | Use | Evidence |
 |---|---|---|---|---|

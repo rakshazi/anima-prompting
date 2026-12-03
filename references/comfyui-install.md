@@ -52,7 +52,7 @@ The other presets are separate diffusion files, same folder, same wiring:
 | `anima-aesthetic-v1.1.safetensors` | 4.18 GB | aesthetic, 30 steps, CFG 4.0 |
 | `anima-turbo-v1.2b.safetensors` | 4.18 GB | no preset, 8 steps, CFG 1.0, `euler` |
 
-Download one of them only when you want that version. The encoder and VAE stay the same. The card also lists `anima-aesthetic-v1.0b`, a pure aesthetics finetune, and older turbo and preview builds; the file names in `references/rendering.md`, "Settings" are the ones the presets expect.
+Download one of them only when you want that version. The encoder and VAE stay the same. The card also lists `anima-aesthetic-v1.0b`, a pure aesthetics finetune, and older turbo and preview builds; the file names in [Settings](references/rendering.md#settings) are the ones the presets expect.
 
 ## A LoRA from CivitAI
 
@@ -67,7 +67,7 @@ curl -L --fail --max-time 600 \
 
 The version id and file id belong to the Sakura Pastel v1 file. To install a different LoRA, read the model's API record (`https://civitai.com/api/v1/models/<id>`) and take the first file of the newest version; the `downloadUrl` field carries the same route. Keep the `.safetensors` name the file ships with, since the loader shows that name.
 
-CircleStone's official LoRAs are public CivitAI models. The strengths and uses are in `references/loras.md`, "Official LoRAs".
+CircleStone's official LoRAs are public CivitAI models. The strengths and uses are in [Official LoRAs](references/loras.md#official-loras).
 
 | LoRA | CivitAI model | File | Size |
 |---|---|---|---|
@@ -80,7 +80,7 @@ A LoRA download needs an Anima-trained file. A CivitAI page that lists SDXL, Ill
 
 ## Verify
 
-1. Start ComfyUI and run the health check in `references/rendering.md`.
+1. Start ComfyUI and run the health check in [references/rendering.md](references/rendering.md).
 2. `python3 scripts/render.py --list-models` prints every diffusion name containing `anima`. The turbo file must appear.
 3. `GET /object_info/LoraLoaderModelOnly` lists the LoRA names; the new file must appear there. A new file usually appears without a restart, because the loader refreshes its list. If it does not, restart the server and check again.
 4. Run the dry run, then one 512x512 frame. A correct first render is a single subject on a plain ground in a few seconds.

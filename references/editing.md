@@ -91,4 +91,4 @@ Draw the rectangle larger than the feature by 8 to 16 pixels, then let `grow_mas
 
 ## What this route does well
 
-Recolouring hair or eyes, changing an expression, swapping a small garment, fixing a sign or a hand, and restyling a frame at 0.6 while keeping its composition. It is weaker at large structural changes: a new pose, a second person, or a background rebuild belongs in a fresh render with the old frame as a prompt reference, because denoise high enough to move the body also moves the face.
+Recolouring hair or eyes, changing an expression, swapping a small garment, fixing a sign or a hand, and restyling a frame at 0.6 while keeping its composition. The medium part of a restyle is untested: a cold run at 0.6 on 2026-12-03 kept the layout and the identity and did not deliver the oil medium, so expect a texture shift and re-roll the medium tags rather than trusting one pass. It is weaker at large structural changes: a new pose, a second person, or a background rebuild belongs in a fresh render with the old frame as a prompt reference, because denoise high enough to move the body also moves the face.

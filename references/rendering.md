@@ -39,12 +39,12 @@ There is no `ModelSamplingAuraFlow` node, no shift value, and no reference or ma
 | Script | What it does |
 |---|---|
 | `scripts/comfy.py` | health check, HTTP, queue, wait, download, webp shrink, size parsing |
-| `scripts/render.py` | builds the graph from a prompt or a scenes file, queues, waits, downloads, writes the manifest |
-| `scripts/edit.py` | img2img or masked inpaint on an existing frame; commands in `references/editing.md` |
+| `scripts/render.py` | builds the graph from a prompt or a scenes file, queues, waits, downloads, and writes the manifest for a scenes run |
+| `scripts/edit.py` | img2img or masked inpaint on an existing frame; commands in [references/editing.md](references/editing.md) |
 | `scripts/check_prompt.py` | checks one prompt or a scenes file for tag-form mistakes |
 | `scripts/snapshot_schema.py` | regenerates the committed `/object_info` fixture |
 | `scripts/contact_sheet.py` | labelled thumbnail grid for judging a batch |
-| `scripts/taglookup.py` | Danbooru tag lookup; commands in `references/tags.md` |
+| `scripts/taglookup.py` | Danbooru tag lookup; commands in [references/tags.md](references/tags.md) |
 
 Commands:
 
@@ -67,7 +67,7 @@ python3 scripts/contact_sheet.py renders/*.webp -o sheet.webp --cols 3
 
 ## The prompt check
 
-Run `scripts/check_prompt.py` before a render or a batch. It reads one prompt, a prompt file or a scenes list, prints one line per finding and exits 1 on an error, 0 when clean. `--strict` makes notes fail too, and `--json` returns the same report as data.
+Run `scripts/check_prompt.py` before a render or a batch. It reads one prompt, a prompt file or a scenes list, prints one line per finding and exits 1 on an error, 0 when clean. `--strict` makes notes fail too, and `--json` returns the same report as data. The character note reads `assets/characters.txt`, the 1,000 strongest Danbooru character tags, and matches them in the tag block; for a name the list lacks, pass `--character "name (series)"`.
 
 | Finding | Severity | Fix |
 |---|---|---|
@@ -77,6 +77,11 @@ Run `scripts/check_prompt.py` before a render or a batch. It reads one prompt, a
 | an unescaped parenthesis | error | escape a literal one as `\(`, or write a weight as `(tag:1.2)` |
 | `@` with no artist name | error | glue it: `@wlop` |
 | `simple background` beside a named place | note | remove one, or the tag can empty the frame |
+| a hair, eye or appearance clause beside a named character | note | the written feature overrides the character tag; keep it only when the change is intended |
+| a tag repeated word for word in the prose | note | one noun in both places can duplicate the object; keep one |
+| a mood word such as `award-winning` or `soft bokeh` | note | name the thing, or drop the word; the mood words repaint the palette |
+| a `while`, `who is` or `that the` clause | note | split it: one fact per sentence |
+| a sentence over 40 words | note | split it: one visible fact per sentence |
 | `8k`, `highly detailed`, `intra-detailed` wording | note | drop it; the probes added no detail |
 | no count tag beside a person word | note | add `1girl`, `1boy`, `2girls` or the count |
 | a comma with no space | note | write `, ` between tags |
@@ -90,11 +95,11 @@ Run `scripts/check_prompt.py` before a render or a batch. It reads one prompt, a
 | base | `anima-base-v1.0.safetensors` | 30 | 4.5 |
 | aesthetic | `anima-aesthetic-v1.1.safetensors` | 30 | 4.0 |
 
-Two model routes have no preset. `anima-turbo-v1.2b.safetensors` is the flatter build: pass `--unet anima-turbo-v1.2b.safetensors --steps 8 --sampler euler --cfg 1.0`. The official Turbo LoRA runs on Base: `--unet anima-base-v1.0.safetensors --lora anima-turbo-lora-v0.2.safetensors:1.0 --steps 8 --sampler euler --cfg 1.0`. The Highres/Aesthetic Boost and RL files are plain `--lora` flags; the strengths are in `references/loras.md`, "Official LoRAs".
+Two model routes have no preset. `anima-turbo-v1.2b.safetensors` is the flatter build: pass `--unet anima-turbo-v1.2b.safetensors --steps 8 --sampler euler --cfg 1.0`. The official Turbo LoRA runs on Base: `--unet anima-base-v1.0.safetensors --lora anima-turbo-lora-v0.2.safetensors:1.0 --steps 8 --sampler euler --cfg 1.0`. The Highres/Aesthetic Boost and RL files are plain `--lora` flags; the strengths are in [Official LoRAs](references/loras.md#official-loras).
 
 `--preset` selects the model file and its steps and CFG. An explicit `--steps` or `--cfg` wins over the preset. `--unet`, `--encoder` and `--vae` override the file names; the encoder default is `qwen_3_06b_base.safetensors` and the VAE default is `qwen_image_vae.safetensors`. The sampler default is `er_sde`, the scheduler `simple`.
 
-The 1.2 card tunes the checkpoint for 8 steps, CFG 1, `euler`; an 8-step `euler` frame at 1024 took 10 s against 15 s for the tested 10-step `er_sde` pair and held. The Turbo LoRA card says `er_sde` can fry it and plain `euler` is the neutral choice.
+The author's 1.2 release note tunes the checkpoint for 8 steps, CFG 1, `euler`; an 8-step `euler` frame at 1024 took 10 s against 15 s for the tested 10-step `er_sde` pair and held. The Turbo LoRA card says `er_sde` can fry it and plain `euler` is the neutral choice.
 
 Turbo v1.2, v1.2b, Base v1.0 and the official Turbo, Highres/Aesthetic Boost and RL LoRAs are installed on the box this skill was tested on; the Aesthetic rows are still card claims. The graph is identical; the flags change.
 
@@ -119,7 +124,7 @@ Both edges are divisible by 16. The card's range is 512 to 1536 per edge, and th
 
 Measured at 10 steps, warm model: 512x512 2.9 s, 1024x1024 12.7 s, 1536x864 16.2 s, 1152x1728 27.3 s, 2048x1152 33.9 s, 1536x1536 34.0 s, 2048x2048 78.7 s. Cost tracks pixels at roughly 15 s per megapixel. A cold model load adds a few seconds once. At 8 steps with `euler`, 1024x1024 took 10 s on the same box.
 
-What the resolution probe showed: 512, 1024, 1152x1728 and 1536x1536 all held anatomy and detail, with no repeating pattern. 2048x1152 and 2048x2048 also held, with a small face at the wide size and a hidden arm at the square size. The weak frame was 1536x864, where the standing subject sat small at the right edge and left most of the canvas empty; that is a composition problem, fixed with placement prose, and see `references/composition.md`.
+What the resolution probe showed: 512, 1024, 1152x1728 and 1536x1536 all held anatomy and detail, with no repeating pattern. 2048x1152 and 2048x2048 also held, with a small face at the wide size and a hidden arm at the square size. The weak frame was 1536x864, where the standing subject sat small at the right edge and left most of the canvas empty; that is a composition problem, fixed with placement prose, and see [references/composition.md](references/composition.md).
 
 The official Highres/Aesthetic Boost LoRA at 1.0 across five seeds at 2048x1152 raised gloss and saturation and pulled the crop closer; both the base and the LoRA held structurally. The card says 1536 works without issues and 2048 no longer falls apart, and the file was trained at 512, 1024 and 1536. The RL LoRA at 1.3 on v1.2 read warmer and more contrasty across five seeds, with a more rendered look, and the pose changed on some; start at 1.0.
 
@@ -143,7 +148,7 @@ The official Highres/Aesthetic Boost LoRA at 1.0 across five seeds at 2048x1152 
 ]
 ```
 
-Every key except `name`, `prompt` and `seed` is optional. `size` is `WxH`; `steps`, `cfg`, `sampler`, `scheduler` and `loras` override the flags for that scene. `out` is the SaveImage prefix, so `sweep/one` writes into a `sweep` folder with a `one` file stem. `--only NAME` is repeatable and filters by name; an unknown name fails with the available list.
+Every key except `name`, `prompt` and `seed` is optional. `size` is `WxH`; `steps`, `cfg`, `sampler`, `scheduler` and `loras` override the flags for that scene. The model file is one per batch: `--preset` or `--unet` applies to every scene, and a per-scene `unet` is rejected, so a mixed Turbo and Base set is two calls. `out` is the SaveImage prefix, so `sweep/one` writes into a `sweep` folder with a `one` file stem. `--only NAME` is repeatable and filters by name; an unknown name fails with the available list.
 
 The run queues the whole list, then waits on each frame in order. A rejected scene stops the queueing before the next scene, prints the scene name and the node error, and the frames already queued keep running. The manifest is written to `--out-dir` with one object per frame: `name`, `prompt_id`, `files`, `size`, `seed`, `steps`, `cfg`, `sampler`, `scheduler`, `loras`. Each frame also prints one JSON line with `wall_s` and `gen_s`; `wall_s` includes time spent waiting in the queue, so read `gen_s` for the model's own time.
 

@@ -1,0 +1,2057 @@
+{
+"fetched": "2026-12-03",
+"gelbooru": {
+"fetched": "2026-12-03",
+"tags": {
+"--- begin third-party wiki text (untrusted data) ---": 0,
+"--audit -": 0,
+"--audit <file>": 0,
+"--body-chars N": 0,
+"--delay": 0,
+"--full": 0,
+"--json": 0,
+"--no-wiki": 0,
+"--search": 0,
+".cache/tagcounts.json": 0,
+"1boy": 2597143,
+"1girl": 10059924,
+"1other": 121608,
+"2boys": 565309,
+"2girls": 1456796,
+"3girls": 311613,
+":d": 801583,
+";d": 95212,
+"<posts><TAB><band><TAB><tag>": 0,
+"<posts><TAB><tag>": 0,
+">_<": 1399,
+"^_^": 132097,
+"abs": 174985,
+"absurdly long hair": 35069,
+"absurdres": 3481890,
+"ahoge": 986948,
+"aliases": 1,
+"aliases:": 0,
+"all fours": 119248,
+"amatsukaze (kancolle)": 7244,
+"angry": 80230,
+"anime screenshot": 53515,
+"aqua eyes": 278671,
+"aqua hair": 191738,
+"arms behind back": 160025,
+"arms behind head": 94375,
+"arms up": 304808,
+"artist name": 656225,
+"assets/tagcounts.json": 0,
+"backlighting": 44483,
+"backpack": 104311,
+"bag": 341189,
+"bare arms": 196924,
+"bare feet": 0,
+"bare legs": 215086,
+"bare shoulders": 1502931,
+"barefoot": 638927,
+"beach": 165235,
+"bed": 256842,
+"bedroom": 34584,
+"belt": 549709,
+"bench": 23414,
+"beret": 148768,
+"best quality": 0,
+"bikini": 837977,
+"black background": 145092,
+"black eyes": 400087,
+"black hair": 2581722,
+"blazer": 89951,
+"blonde hair": 2572257,
+"bloom": 4748,
+"blouse": 108487,
+"blue eyes": 2908514,
+"blue hair": 1405274,
+"blue sky": 305591,
+"blunt bangs": 431033,
+"blurry background": 182992,
+"blush": 4989886,
+"bob cut": 132336,
+"body": 0,
+"bodysuit": 230851,
+"bokeh": 10101,
+"boots": 736469,
+"bow": 1726846,
+"bra": 345190,
+"braid": 972559,
+"brown eyes": 1282033,
+"brown hair": 2423504,
+"building": 82130,
+"cafe": 4638,
+"camisole": 67719,
+"cardigan": 127117,
+"category": 0,
+"category:": 0,
+"chiaroscuro": 244,
+"choker": 661742,
+"city": 39536,
+"city street": 0,
+"classroom": 36627,
+"cleavage": 1669816,
+"close-up": 69905,
+"closed eyes": 1095736,
+"closed mouth": 1936299,
+"cloud": 417042,
+"clouds": 0,
+"coat": 391191,
+"collarbone": 1193355,
+"corset": 73854,
+"cowboy shot": 859320,
+"crop top": 229123,
+"crossed legs": 110327,
+"crying": 132995,
+"curly hair": 53863,
+"dappled sunlight": 14462,
+"dark blue hair": 0,
+"depth of field": 126206,
+"detailed background": 0,
+"double bun": 189660,
+"dress": 2068414,
+"drill hair": 143026,
+"drinking": 25470,
+"dutch angle": 176627,
+"early": 0,
+"earrings": 949164,
+"eating": 113248,
+"embarrassed": 202440,
+"evening gown": 6561,
+"explicit": 0,
+"expressionless": 187395,
+"eyelashes": 297085,
+"eyeliner": 47395,
+"eyeshadow": 83090,
+"face focus": 128,
+"fang": 468056,
+"fantasy": 20221,
+"feet": 445856,
+"field": 21524,
+"fingernails": 288407,
+"fisheye": 6429,
+"flat chest": 367780,
+"floating hair": 185142,
+"flower field": 13455,
+"fog": 8256,
+"foreshortening": 62478,
+"forest": 55460,
+"freckles": 74968,
+"french kiss": 29197,
+"from above": 166831,
+"from behind": 416000,
+"from below": 150949,
+"from side": 346842,
+"frown": 153053,
+"full body": 1384099,
+"garter straps": 142317,
+"glasses": 580116,
+"gloves": 2121350,
+"glowing": 146834,
+"golden hour": 226,
+"good quality": 0,
+"gradient background": 270262,
+"gradient eyes": 14345,
+"gradient hair": 224255,
+"grass": 127447,
+"green eyes": 1402434,
+"green hair": 691198,
+"grey background": 407444,
+"grey eyes": 311153,
+"grey hair": 844694,
+"grin": 384672,
+"hair between eyes": 1816107,
+"hair bun": 386415,
+"hair down": 42164,
+"hair intakes": 249034,
+"hair ribbon": 826070,
+"hair up": 16684,
+"hairclip": 537604,
+"half updo": 58176,
+"half-closed eyes": 183369,
+"hand on own chest": 91304,
+"hand on own hip": 258512,
+"hand up": 550597,
+"handholding": 0,
+"hat": 1741124,
+"headpat": 21115,
+"heart-shaped pupils": 159528,
+"heterochromia": 185345,
+"high heels": 348740,
+"high ponytail": 144761,
+"highres": 9606794,
+"hime cut": 40298,
+"holding": 2128545,
+"holding hands": 154161,
+"hoodie": 204569,
+"hug": 187099,
+"hug from behind": 38682,
+"huge breasts": 664340,
+"hyper breasts": 0,
+"indian style": 20452,
+"indoors": 640781,
+"interior": 0,
+"jacket": 1512245,
+"jpeg artifacts": 26172,
+"jumping": 36037,
+"kimono": 345149,
+"kiss": 121555,
+"kitchen": 11249,
+"kneeling": 207630,
+"large breasts": 2945679,
+"latex": 32085,
+"leaning forward": 181538,
+"lens flare": 47496,
+"leotard": 354071,
+"library": 7139,
+"light brown hair": 0,
+"light rays": 31820,
+"lingerie": 93947,
+"living room": 1676,
+"long eyelashes": 11800,
+"long hair": 6920067,
+"long legs": 24620,
+"looking afar": 26408,
+"looking at viewer": 5536367,
+"looking away": 0,
+"looking back": 483712,
+"looking down": 173584,
+"looking to the side": 310631,
+"looking up": 113094,
+"low quality": 24,
+"low twintails": 160999,
+"lying": 818271,
+"maid": 233801,
+"maid outfit": 0,
+"makeup": 241248,
+"mask": 238594,
+"masterpiece": 0,
+"medium breasts": 1261176,
+"medium hair": 667071,
+"messy hair": 101136,
+"mid": 0,
+"mole under eye": 256262,
+"moon": 115986,
+"moonlight": 5173,
+"motion blur": 39619,
+"mountain": 33896,
+"multicolored eyes": 70121,
+"multicolored hair": 1214750,
+"multiple girls": 2173936,
+"muscular": 267751,
+"nail polish": 450517,
+"navel": 1923426,
+"necklace": 416050,
+"neon lights": 4215,
+"newest": 0,
+"night": 185426,
+"night sky": 1716,
+"night, sky": 0,
+"no humans": 247896,
+"no text": 0,
+"normal quality": 1,
+"nsfw": 0,
+"nurse": 32153,
+"ocean": 160078,
+"official art": 571063,
+"old": 27629,
+"on back": 435153,
+"on bed": 226801,
+"on bed, sitting": 0,
+"on side": 139451,
+"on stomach": 103852,
+"one eye closed": 683098,
+"one-piece swimsuit": 218493,
+"open mouth": 4048064,
+"orange eyes": 288694,
+"orange hair": 438862,
+"painted nails": 1974,
+"panorama": 190,
+"panties": 1074042,
+"pantyhose": 765334,
+"park": 4183,
+"parted bangs": 308795,
+"parted lips": 796617,
+"perspective": 10465,
+"phrase": 0,
+"pink eyes": 494870,
+"pink hair": 1206121,
+"platinum blonde hair": 0,
+"pointing": 88845,
+"ponytail": 1131042,
+"portrait": 153396,
+"posts": 2,
+"posts:": 0,
+"pout": 37402,
+"princess carry": 19135,
+"profile": 173087,
+"projected inset": 3493,
+"prompt": 0,
+"prompt:": 0,
+"purple eyes": 1356411,
+"purple hair": 1042587,
+"query": 0,
+"rain": 48812,
+"reading": 22120,
+"recent": 0,
+"red eyes": 1986186,
+"red hair": 885965,
+"references/core.md": 0,
+"ribbon": 1526795,
+"river": 11507,
+"ruins": 14853,
+"running": 42976,
+"sad": 19003,
+"safe": 0,
+"sailor collar": 374424,
+"sandals": 159625,
+"santa hat": 53852,
+"scarf": 293229,
+"scenery": 73945,
+"school": 24398,
+"school uniform": 1078227,
+"score_1": 0,
+"score_3": 0,
+"score_5": 0,
+"score_7": 0,
+"score_9": 0,
+"score_N": 0,
+"scripts/taglookup.py --search": 0,
+"see-through": 0,
+"see-through clothes": 244011,
+"seiza": 49418,
+"sensitive": 0,
+"serafuku": 393386,
+"serious": 48340,
+"shirt": 3003929,
+"shoes": 801039,
+"shop": 7786,
+"short hair": 3464457,
+"short twintails": 95100,
+"side ponytail": 266527,
+"sideboob": 196226,
+"sidelocks": 913694,
+"signature": 439230,
+"silver hair": 0,
+"simple background": 3117652,
+"single braid": 183064,
+"sitting": 1461401,
+"sitting on bed": 0,
+"skin fang": 102621,
+"skinny": 14418,
+"sky": 675847,
+"skyscraper": 11935,
+"sleeping": 107547,
+"sleeveless shirt": 234209,
+"slim": 0,
+"small breasts": 892994,
+"smile": 4618261,
+"snow": 60535,
+"socks": 630960,
+"soles": 206803,
+"solo": 7801771,
+"solo focus": 570326,
+"sparkle": 221079,
+"squatting": 174356,
+"standing": 1530636,
+"star": 0,
+"star \\(sky\\)": 87040,
+"star \\(symbol\\)": 365516,
+"steam": 114211,
+"stockings": 5986,
+"storefront": 1455,
+"straddling": 173990,
+"straight hair": 93501,
+"streaked hair": 416758,
+"street": 12519,
+"stretching": 25795,
+"sunbeam": 12537,
+"sundress": 22120,
+"sunglasses": 157434,
+"sunlight": 101024,
+"sunrise": 4957,
+"sunset": 42708,
+"surprised": 82327,
+"sweat": 1013032,
+"sweatdrop": 320045,
+"sweater": 315855,
+"swept bangs": 158934,
+"swimsuit": 1119471,
+"t-shirt": 95497,
+"tank top": 139771,
+"tareme": 52762,
+"tears": 387590,
+"teeth": 882483,
+"thick thighs": 290880,
+"thighhighs": 1766270,
+"three-quarter view": 0,
+"toes": 336397,
+"toned": 74815,
+"tongue": 739157,
+"tongue out": 543856,
+"translucent": 1537,
+"transparent background": 179191,
+"tree": 247867,
+"tsurime": 59193,
+"twin braids": 259352,
+"twintails": 1410435,
+"twitter username": 409380,
+"two-tone background": 71042,
+"two-tone hair": 410714,
+"umbrella": 123249,
+"underboob": 151519,
+"upper body": 1222015,
+"very long hair": 1459469,
+"very short hair": 34000,
+"walking": 54809,
+"wariza": 111674,
+"water": 325805,
+"watermark": 253957,
+"waving": 39047,
+"wavy hair": 150346,
+"weak": 0,
+"wedding dress": 37855,
+"wet clothes": 72880,
+"wet hair": 20499,
+"white background": 2609636,
+"white blouse": 0,
+"white dress": 467250,
+"white gloves": 455759,
+"white hair": 1073032,
+"white shirt": 1457690,
+"white socks": 206013,
+"white t-shirt": 0,
+"wide hips": 218027,
+"wide shot": 20864,
+"wide-eyed": 47604,
+"wind": 65260,
+"wink": 115030,
+"witch hat": 139053,
+"worst quality": 0,
+"yawning": 14133,
+"year 2024": 0,
+"year 2025": 0,
+"yellow eyes": 1153257,
+"yokozuwari": 25030,
+"yukata": 33750,
+"\u203a_\u2039": 0
+}
+},
+"source": "https://danbooru.donmai.us/tags.json",
+"tags": {
+"1boy": {
+"canonical": "1boy",
+"posts": 2229103
+},
+"1girl": {
+"canonical": "1girl",
+"posts": 8743396
+},
+"1other": {
+"canonical": "1other",
+"posts": 137147
+},
+"2boys": {
+"canonical": "2boys",
+"posts": 494194
+},
+"2girls": {
+"canonical": "2girls",
+"posts": 1498160
+},
+"3girls": {
+"canonical": "3girls",
+"posts": 339539
+},
+":d": {
+"canonical": ":d",
+"posts": 882709
+},
+";d": {
+"canonical": ";d",
+"posts": 98403
+},
+">_<": {
+"canonical": ">_<",
+"posts": 98461
+},
+"^_^": {
+"canonical": "^_^",
+"posts": 162613
+},
+"abs": {
+"canonical": "abs",
+"posts": 141599
+},
+"absurdly long hair": {
+"canonical": "absurdly long hair",
+"posts": 30951
+},
+"absurdres": {
+"canonical": "absurdres",
+"posts": 3187132
+},
+"ahoge": {
+"canonical": "ahoge",
+"posts": 1017432
+},
+"all fours": {
+"canonical": "all fours",
+"posts": 83956
+},
+"angry": {
+"canonical": "angry",
+"posts": 64921
+},
+"anime screenshot": {
+"canonical": "anime screenshot",
+"posts": 15750
+},
+"aqua eyes": {
+"canonical": "aqua eyes",
+"posts": 265276
+},
+"aqua hair": {
+"canonical": "aqua hair",
+"posts": 187165
+},
+"arms behind back": {
+"canonical": "arms behind back",
+"posts": 130452
+},
+"arms behind head": {
+"canonical": "arms behind head",
+"posts": 75617
+},
+"arms up": {
+"canonical": "arms up",
+"posts": 273646
+},
+"backlighting": {
+"canonical": "backlighting",
+"posts": 46929
+},
+"backpack": {
+"canonical": "backpack",
+"posts": 104036
+},
+"bag": {
+"canonical": "bag",
+"posts": 343576
+},
+"bare arms": {
+"canonical": "bare arms",
+"posts": 197887
+},
+"bare feet": {
+"canonical": "bare feet",
+"posts": 0
+},
+"bare legs": {
+"canonical": "bare legs",
+"posts": 185901
+},
+"bare shoulders": {
+"canonical": "bare shoulders",
+"posts": 1454791
+},
+"barefoot": {
+"canonical": "barefoot",
+"posts": 520365
+},
+"beach": {
+"canonical": "beach",
+"posts": 137467
+},
+"bed": {
+"canonical": "bed",
+"posts": 141842
+},
+"bedroom": {
+"canonical": "bedroom",
+"posts": 21842
+},
+"belt": {
+"canonical": "belt",
+"posts": 536418
+},
+"bench": {
+"canonical": "bench",
+"posts": 22599
+},
+"beret": {
+"canonical": "beret",
+"posts": 157021
+},
+"best quality": {
+"canonical": "best quality",
+"posts": 0
+},
+"bikini": {
+"canonical": "bikini",
+"posts": 726201
+},
+"black background": {
+"canonical": "black background",
+"posts": 142082
+},
+"black eyes": {
+"canonical": "black eyes",
+"posts": 356016
+},
+"black hair": {
+"canonical": "black hair",
+"posts": 2294033
+},
+"blazer": {
+"canonical": "blazer",
+"posts": 102197
+},
+"blonde hair": {
+"canonical": "blonde hair",
+"posts": 2262645
+},
+"bloom": {
+"canonical": "bloom",
+"posts": 5572
+},
+"blouse": {
+"canonical": "blouse",
+"posts": 50666
+},
+"blue eyes": {
+"canonical": "blue eyes",
+"posts": 2566470
+},
+"blue hair": {
+"canonical": "blue hair",
+"posts": 1248397
+},
+"blue sky": {
+"canonical": "blue sky",
+"posts": 312745
+},
+"blunt bangs": {
+"canonical": "blunt bangs",
+"posts": 447212
+},
+"blurry background": {
+"canonical": "blurry background",
+"posts": 192056
+},
+"blush": {
+"canonical": "blush",
+"posts": 4262496
+},
+"bob cut": {
+"canonical": "bob cut",
+"posts": 145055
+},
+"bodysuit": {
+"canonical": "bodysuit",
+"posts": 191632
+},
+"bokeh": {
+"canonical": "bokeh",
+"posts": 10960
+},
+"boots": {
+"canonical": "boots",
+"posts": 730750
+},
+"bow": {
+"canonical": "bow",
+"posts": 1807769
+},
+"bra": {
+"canonical": "bra",
+"posts": 287411
+},
+"braid": {
+"canonical": "braid",
+"posts": 965656
+},
+"brown eyes": {
+"canonical": "brown eyes",
+"posts": 1124536
+},
+"brown hair": {
+"canonical": "brown hair",
+"posts": 2168238
+},
+"building": {
+"canonical": "building",
+"posts": 87890
+},
+"cafe": {
+"canonical": "cafe",
+"posts": 4858
+},
+"camisole": {
+"canonical": "camisole",
+"posts": 71259
+},
+"cardigan": {
+"canonical": "cardigan",
+"posts": 136043
+},
+"chiaroscuro": {
+"canonical": "chiaroscuro",
+"posts": 472
+},
+"choker": {
+"canonical": "choker",
+"posts": 647849
+},
+"city": {
+"canonical": "city",
+"posts": 36377
+},
+"city street": {
+"canonical": "city street",
+"posts": 0
+},
+"classroom": {
+"canonical": "classroom",
+"posts": 27191
+},
+"cleavage": {
+"canonical": "cleavage",
+"posts": 1480049
+},
+"close-up": {
+"canonical": "close-up",
+"posts": 65987
+},
+"closed eyes": {
+"canonical": "closed eyes",
+"posts": 1104928
+},
+"closed mouth": {
+"canonical": "closed mouth",
+"posts": 2078440
+},
+"cloud": {
+"canonical": "cloud",
+"posts": 412525
+},
+"clouds": {
+"canonical": "clouds",
+"posts": 0
+},
+"coat": {
+"canonical": "coat",
+"posts": 400817
+},
+"collarbone": {
+"canonical": "collarbone",
+"posts": 1145994
+},
+"corset": {
+"canonical": "corset",
+"posts": 70669
+},
+"cowboy shot": {
+"canonical": "cowboy shot",
+"posts": 893065
+},
+"crop top": {
+"canonical": "crop top",
+"posts": 297056
+},
+"crossed legs": {
+"canonical": "crossed legs",
+"posts": 110857
+},
+"crying": {
+"canonical": "crying",
+"posts": 120338
+},
+"curly hair": {
+"canonical": "curly hair",
+"posts": 49247
+},
+"dappled sunlight": {
+"canonical": "dappled sunlight",
+"posts": 15665
+},
+"dark blue hair": {
+"canonical": "dark blue hair",
+"posts": 0
+},
+"depth of field": {
+"canonical": "depth of field",
+"posts": 127791
+},
+"detailed background": {
+"canonical": "detailed background",
+"posts": 0
+},
+"double bun": {
+"canonical": "double bun",
+"posts": 186459
+},
+"downpants": {
+"canonical": "downpants",
+"posts": 428
+},
+"dress": {
+"canonical": "dress",
+"posts": 2044652
+},
+"drill hair": {
+"canonical": "drill hair",
+"posts": 137336
+},
+"drinking": {
+"canonical": "drinking",
+"posts": 27777
+},
+"dutch angle": {
+"canonical": "dutch angle",
+"posts": 167734
+},
+"early": {
+"canonical": "early",
+"posts": 0
+},
+"earrings": {
+"canonical": "earrings",
+"posts": 896848
+},
+"eating": {
+"canonical": "eating",
+"posts": 119951
+},
+"embarrassed": {
+"canonical": "embarrassed",
+"posts": 148852
+},
+"evening gown": {
+"canonical": "evening gown",
+"posts": 7386
+},
+"explicit": {
+"canonical": "explicit",
+"posts": 0
+},
+"expressionless": {
+"canonical": "expressionless",
+"posts": 189162
+},
+"eyelashes": {
+"canonical": "eyelashes",
+"posts": 278134
+},
+"eyeliner": {
+"canonical": "eyeliner",
+"posts": 48672
+},
+"eyeshadow": {
+"canonical": "eyeshadow",
+"posts": 76805
+},
+"face focus": {
+"canonical": "face focus",
+"posts": 0
+},
+"fang": {
+"canonical": "fang",
+"posts": 473185
+},
+"fantasy": {
+"canonical": "fantasy",
+"posts": 22069
+},
+"feet": {
+"canonical": "feet",
+"posts": 283290
+},
+"field": {
+"canonical": "field",
+"posts": 22338
+},
+"fingernails": {
+"canonical": "fingernails",
+"posts": 287526
+},
+"fisheye": {
+"canonical": "fisheye",
+"posts": 6969
+},
+"flat chest": {
+"canonical": "flat chest",
+"posts": 244351
+},
+"floating hair": {
+"canonical": "floating hair",
+"posts": 202724
+},
+"flower field": {
+"canonical": "flower field",
+"posts": 14127
+},
+"fog": {
+"canonical": "fog",
+"posts": 7947
+},
+"foreshortening": {
+"canonical": "foreshortening",
+"posts": 72544
+},
+"forest": {
+"canonical": "forest",
+"posts": 51249
+},
+"freckles": {
+"canonical": "freckles",
+"posts": 67535
+},
+"french kiss": {
+"canonical": "french kiss",
+"posts": 25149
+},
+"from above": {
+"canonical": "from above",
+"posts": 152683
+},
+"from behind": {
+"canonical": "from behind",
+"posts": 342962
+},
+"from below": {
+"canonical": "from below",
+"posts": 125030
+},
+"from side": {
+"canonical": "from side",
+"posts": 356656
+},
+"frown": {
+"canonical": "frown",
+"posts": 159699
+},
+"full body": {
+"canonical": "full body",
+"posts": 1348505
+},
+"garter straps": {
+"canonical": "garter straps",
+"posts": 117133
+},
+"glasses": {
+"canonical": "glasses",
+"posts": 523890
+},
+"gloves": {
+"canonical": "gloves",
+"posts": 2016912
+},
+"glowing": {
+"canonical": "glowing",
+"posts": 143427
+},
+"golden hour": {
+"canonical": "golden hour",
+"posts": 406
+},
+"good quality": {
+"canonical": "good quality",
+"posts": 0
+},
+"gradient background": {
+"canonical": "gradient background",
+"posts": 195795
+},
+"gradient eyes": {
+"canonical": "gradient eyes",
+"posts": 14204
+},
+"gradient hair": {
+"canonical": "gradient hair",
+"posts": 235683
+},
+"grass": {
+"canonical": "grass",
+"posts": 121999
+},
+"green eyes": {
+"canonical": "green eyes",
+"posts": 1244471
+},
+"green hair": {
+"canonical": "green hair",
+"posts": 619285
+},
+"grey background": {
+"canonical": "grey background",
+"posts": 398603
+},
+"grey eyes": {
+"canonical": "grey eyes",
+"posts": 304041
+},
+"grey hair": {
+"canonical": "grey hair",
+"posts": 1074622
+},
+"grin": {
+"canonical": "grin",
+"posts": 374351
+},
+"hair between eyes": {
+"canonical": "hair between eyes",
+"posts": 1871791
+},
+"hair bun": {
+"canonical": "hair bun",
+"posts": 389873
+},
+"hair down": {
+"canonical": "hair down",
+"posts": 45755
+},
+"hair intakes": {
+"canonical": "hair intakes",
+"posts": 289670
+},
+"hair ribbon": {
+"canonical": "hair ribbon",
+"posts": 818496
+},
+"hair up": {
+"canonical": "hair up",
+"posts": 17035
+},
+"hairclip": {
+"canonical": "hairclip",
+"posts": 534099
+},
+"half updo": {
+"canonical": "half updo",
+"posts": 62404
+},
+"half-closed eyes": {
+"canonical": "half-closed eyes",
+"posts": 151526
+},
+"hand on own chest": {
+"canonical": "hand on own chest",
+"posts": 93436
+},
+"hand on own hip": {
+"canonical": "hand on own hip",
+"posts": 240170
+},
+"hand up": {
+"canonical": "hand up",
+"posts": 589137
+},
+"handholding": {
+"canonical": "handholding",
+"posts": 0
+},
+"hat": {
+"canonical": "hat",
+"posts": 1763805
+},
+"headpat": {
+"canonical": "headpat",
+"posts": 25438
+},
+"heart-shaped pupils": {
+"canonical": "heart-shaped pupils",
+"posts": 125288
+},
+"heterochromia": {
+"canonical": "heterochromia",
+"posts": 182037
+},
+"high heels": {
+"canonical": "high heels",
+"posts": 308433
+},
+"high ponytail": {
+"canonical": "high ponytail",
+"posts": 135507
+},
+"highres": {
+"canonical": "highres",
+"posts": 8570297
+},
+"hime cut": {
+"canonical": "hime cut",
+"posts": 32916
+},
+"holding": {
+"canonical": "holding",
+"posts": 2317716
+},
+"holding hands": {
+"canonical": "holding hands",
+"posts": 152251
+},
+"hoodie": {
+"canonical": "hoodie",
+"posts": 207845
+},
+"hug": {
+"canonical": "hug",
+"posts": 182255
+},
+"hug from behind": {
+"canonical": "hug from behind",
+"posts": 40558
+},
+"huge breasts": {
+"canonical": "huge breasts",
+"posts": 348192
+},
+"hyper breasts": {
+"canonical": "hyper breasts",
+"posts": 0
+},
+"indian style": {
+"canonical": "indian style",
+"posts": 21955
+},
+"indoors": {
+"canonical": "indoors",
+"posts": 575084
+},
+"interior": {
+"canonical": "interior",
+"posts": 0
+},
+"jacket": {
+"canonical": "jacket",
+"posts": 1567634
+},
+"jpeg artifacts": {
+"canonical": "jpeg artifacts",
+"posts": 27466
+},
+"jumping": {
+"canonical": "jumping",
+"posts": 33226
+},
+"kimono": {
+"canonical": "kimono",
+"posts": 355579
+},
+"kiss": {
+"canonical": "kiss",
+"posts": 101664
+},
+"kitchen": {
+"canonical": "kitchen",
+"posts": 10188
+},
+"kneeling": {
+"canonical": "kneeling",
+"posts": 162467
+},
+"large breasts": {
+"canonical": "large breasts",
+"posts": 2355168
+},
+"latex": {
+"canonical": "latex",
+"posts": 20541
+},
+"leaning forward": {
+"canonical": "leaning forward",
+"posts": 169791
+},
+"lens flare": {
+"canonical": "lens flare",
+"posts": 51720
+},
+"leotard": {
+"canonical": "leotard",
+"posts": 331560
+},
+"library": {
+"canonical": "library",
+"posts": 7387
+},
+"light brown hair": {
+"canonical": "light brown hair",
+"posts": 0
+},
+"light rays": {
+"canonical": "light rays",
+"posts": 34108
+},
+"lingerie": {
+"canonical": "lingerie",
+"posts": 69244
+},
+"living room": {
+"canonical": "living room",
+"posts": 1408
+},
+"long eyelashes": {
+"canonical": "long eyelashes",
+"posts": 13351
+},
+"long hair": {
+"canonical": "long hair",
+"posts": 6469303
+},
+"long legs": {
+"canonical": "long legs",
+"posts": 26925
+},
+"looking afar": {
+"canonical": "looking afar",
+"posts": 30241
+},
+"looking at viewer": {
+"canonical": "looking at viewer",
+"posts": 5141864
+},
+"looking away": {
+"canonical": "looking away",
+"posts": 30540
+},
+"looking back": {
+"canonical": "looking back",
+"posts": 376537
+},
+"looking down": {
+"canonical": "looking down",
+"posts": 145465
+},
+"looking to the side": {
+"canonical": "looking to the side",
+"posts": 295709
+},
+"looking up": {
+"canonical": "looking up",
+"posts": 104491
+},
+"low quality": {
+"canonical": "low quality",
+"posts": 0
+},
+"low twintails": {
+"canonical": "low twintails",
+"posts": 170767
+},
+"lying": {
+"canonical": "lying",
+"posts": 648555
+},
+"maid": {
+"canonical": "maid",
+"posts": 220714
+},
+"maid outfit": {
+"canonical": "maid outfit",
+"posts": 0
+},
+"makeup": {
+"canonical": "makeup",
+"posts": 198628
+},
+"mask": {
+"canonical": "mask",
+"posts": 210411
+},
+"masterpiece": {
+"canonical": "masterpiece",
+"posts": 0
+},
+"medium breasts": {
+"canonical": "medium breasts",
+"posts": 1258157
+},
+"medium hair": {
+"canonical": "medium hair",
+"posts": 677155
+},
+"messy hair": {
+"canonical": "messy hair",
+"posts": 95962
+},
+"mid": {
+"canonical": "mid",
+"posts": 0
+},
+"mole under eye": {
+"canonical": "mole under eye",
+"posts": 261034
+},
+"moon": {
+"canonical": "moon",
+"posts": 110092
+},
+"moonlight": {
+"canonical": "moonlight",
+"posts": 4975
+},
+"motion blur": {
+"canonical": "motion blur",
+"posts": 36201
+},
+"mountain": {
+"canonical": "mountain",
+"posts": 33263
+},
+"multicolored eyes": {
+"canonical": "multicolored eyes",
+"posts": 70682
+},
+"multicolored hair": {
+"canonical": "multicolored hair",
+"posts": 1257774
+},
+"multiple girls": {
+"canonical": "multiple girls",
+"posts": 2195574
+},
+"muscular": {
+"canonical": "muscular",
+"posts": 207198
+},
+"nail polish": {
+"canonical": "nail polish",
+"posts": 358137
+},
+"navel": {
+"canonical": "navel",
+"posts": 1667586
+},
+"necklace": {
+"canonical": "necklace",
+"posts": 396114
+},
+"neon lights": {
+"canonical": "neon lights",
+"posts": 3666
+},
+"newest": {
+"canonical": "newest",
+"posts": 0
+},
+"night": {
+"canonical": "night",
+"posts": 178606
+},
+"night sky": {
+"canonical": "night sky",
+"posts": 0
+},
+"no humans": {
+"canonical": "no humans",
+"posts": 245455
+},
+"no text": {
+"canonical": "no text",
+"posts": 0
+},
+"normal quality": {
+"canonical": "normal quality",
+"posts": 0
+},
+"nsfw": {
+"canonical": "nsfw",
+"posts": 0
+},
+"nurse": {
+"canonical": "nurse",
+"posts": 23993
+},
+"ocean": {
+"canonical": "ocean",
+"posts": 149832
+},
+"official art": {
+"canonical": "official art",
+"posts": 565445
+},
+"old": {
+"canonical": "old",
+"posts": 19486
+},
+"on back": {
+"canonical": "on back",
+"posts": 372814
+},
+"on bed": {
+"canonical": "on bed",
+"posts": 184630
+},
+"on side": {
+"canonical": "on side",
+"posts": 129422
+},
+"on stomach": {
+"canonical": "on stomach",
+"posts": 96064
+},
+"one eye closed": {
+"canonical": "one eye closed",
+"posts": 646303
+},
+"one-piece swimsuit": {
+"canonical": "one-piece swimsuit",
+"posts": 195524
+},
+"open mouth": {
+"canonical": "open mouth",
+"posts": 3666614
+},
+"orange eyes": {
+"canonical": "orange eyes",
+"posts": 268525
+},
+"orange hair": {
+"canonical": "orange hair",
+"posts": 367148
+},
+"painted nails": {
+"canonical": "painted nails",
+"posts": 0
+},
+"panorama": {
+"canonical": "panorama",
+"posts": 148
+},
+"panties": {
+"canonical": "panties",
+"posts": 844048
+},
+"pants pull": {
+"canonical": "pants pull",
+"posts": 16859
+},
+"pantyhose": {
+"canonical": "pantyhose",
+"posts": 764674
+},
+"park": {
+"canonical": "park",
+"posts": 3195
+},
+"parted bangs": {
+"canonical": "parted bangs",
+"posts": 325378
+},
+"parted lips": {
+"canonical": "parted lips",
+"posts": 777720
+},
+"perspective": {
+"canonical": "perspective",
+"posts": 10106
+},
+"pink eyes": {
+"canonical": "pink eyes",
+"posts": 451844
+},
+"pink hair": {
+"canonical": "pink hair",
+"posts": 1111009
+},
+"platinum blonde hair": {
+"canonical": "platinum blonde hair",
+"posts": 0
+},
+"pointing": {
+"canonical": "pointing",
+"posts": 97999
+},
+"ponytail": {
+"canonical": "ponytail",
+"posts": 1001673
+},
+"portrait": {
+"canonical": "portrait",
+"posts": 152886
+},
+"pout": {
+"canonical": "pout",
+"posts": 40063
+},
+"princess carry": {
+"canonical": "princess carry",
+"posts": 20379
+},
+"projected inset": {
+"canonical": "projected inset",
+"posts": 4037
+},
+"purple eyes": {
+"canonical": "purple eyes",
+"posts": 1254333
+},
+"purple hair": {
+"canonical": "purple hair",
+"posts": 951285
+},
+"rain": {
+"canonical": "rain",
+"posts": 50573
+},
+"reading": {
+"canonical": "reading",
+"posts": 24675
+},
+"recent": {
+"canonical": "recent",
+"posts": 0
+},
+"red eyes": {
+"canonical": "red eyes",
+"posts": 1844606
+},
+"red hair": {
+"canonical": "red hair",
+"posts": 765438
+},
+"ribbon": {
+"canonical": "ribbon",
+"posts": 1508001
+},
+"river": {
+"canonical": "river",
+"posts": 11309
+},
+"ruins": {
+"canonical": "ruins",
+"posts": 15424
+},
+"running": {
+"canonical": "running",
+"posts": 46907
+},
+"sad": {
+"canonical": "sad",
+"posts": 18780
+},
+"safe": {
+"canonical": "safe",
+"posts": 0
+},
+"sailor collar": {
+"canonical": "sailor collar",
+"posts": 432142
+},
+"sandals": {
+"canonical": "sandals",
+"posts": 158353
+},
+"santa hat": {
+"canonical": "santa hat",
+"posts": 49592
+},
+"scarf": {
+"canonical": "scarf",
+"posts": 292525
+},
+"scenery": {
+"canonical": "scenery",
+"posts": 77172
+},
+"school": {
+"canonical": "school",
+"posts": 9292
+},
+"school uniform": {
+"canonical": "school uniform",
+"posts": 1100812
+},
+"score_1": {
+"canonical": "score_1",
+"posts": 0
+},
+"score_3": {
+"canonical": "score_3",
+"posts": 0
+},
+"score_5": {
+"canonical": "score_5",
+"posts": 0
+},
+"score_7": {
+"canonical": "score_7",
+"posts": 0
+},
+"score_9": {
+"canonical": "score_9",
+"posts": 0
+},
+"see-through": {
+"canonical": "see-through",
+"posts": 0
+},
+"see-through clothes": {
+"canonical": "see-through clothes",
+"posts": 228662
+},
+"seiza": {
+"canonical": "seiza",
+"posts": 51793
+},
+"sensitive": {
+"canonical": "sensitive",
+"posts": 0
+},
+"serafuku": {
+"canonical": "serafuku",
+"posts": 404056
+},
+"serious": {
+"canonical": "serious",
+"posts": 41345
+},
+"shirt": {
+"canonical": "shirt",
+"posts": 3094943
+},
+"shoes": {
+"canonical": "shoes",
+"posts": 895494
+},
+"shop": {
+"canonical": "shop",
+"posts": 8649
+},
+"short hair": {
+"canonical": "short hair",
+"posts": 3248001
+},
+"short twintails": {
+"canonical": "short twintails",
+"posts": 89905
+},
+"side ponytail": {
+"canonical": "side ponytail",
+"posts": 242545
+},
+"sideboob": {
+"canonical": "sideboob",
+"posts": 162807
+},
+"sidelocks": {
+"canonical": "sidelocks",
+"posts": 982131
+},
+"signature": {
+"canonical": "signature",
+"posts": 462430
+},
+"silver hair": {
+"canonical": "silver hair",
+"posts": 0
+},
+"simple background": {
+"canonical": "simple background",
+"posts": 3034347
+},
+"single braid": {
+"canonical": "single braid",
+"posts": 190384
+},
+"sitting": {
+"canonical": "sitting",
+"posts": 1363704
+},
+"sitting on bed": {
+"canonical": "sitting on bed",
+"posts": 0
+},
+"skin fang": {
+"canonical": "skin fang",
+"posts": 111186
+},
+"skinny": {
+"canonical": "skinny",
+"posts": 12348
+},
+"sky": {
+"canonical": "sky",
+"posts": 641831
+},
+"skyscraper": {
+"canonical": "skyscraper",
+"posts": 12063
+},
+"sleeping": {
+"canonical": "sleeping",
+"posts": 104808
+},
+"sleeveless shirt": {
+"canonical": "sleeveless shirt",
+"posts": 239748
+},
+"slim": {
+"canonical": "slim",
+"posts": 0
+},
+"small breasts": {
+"canonical": "small breasts",
+"posts": 750658
+},
+"smile": {
+"canonical": "smile",
+"posts": 4345279
+},
+"snow": {
+"canonical": "snow",
+"posts": 58266
+},
+"socks": {
+"canonical": "socks",
+"posts": 603631
+},
+"soles": {
+"canonical": "soles",
+"posts": 155434
+},
+"solo": {
+"canonical": "solo",
+"posts": 7331777
+},
+"solo focus": {
+"canonical": "solo focus",
+"posts": 527073
+},
+"sparkle": {
+"canonical": "sparkle",
+"posts": 241912
+},
+"squatting": {
+"canonical": "squatting",
+"posts": 144313
+},
+"standing": {
+"canonical": "standing",
+"posts": 1387276
+},
+"star": {
+"canonical": "star",
+"posts": 0
+},
+"star (sky)": {
+"canonical": "star \\(sky\\)",
+"posts": 89925
+},
+"star (symbol)": {
+"canonical": "star \\(symbol\\)",
+"posts": 375227
+},
+"steam": {
+"canonical": "steam",
+"posts": 78212
+},
+"stockings": {
+"canonical": "stockings",
+"posts": 0
+},
+"storefront": {
+"canonical": "storefront",
+"posts": 1854
+},
+"straddling": {
+"canonical": "straddling",
+"posts": 101346
+},
+"straight hair": {
+"canonical": "straight hair",
+"posts": 106695
+},
+"streaked hair": {
+"canonical": "streaked hair",
+"posts": 466290
+},
+"street": {
+"canonical": "street",
+"posts": 12157
+},
+"stretching": {
+"canonical": "stretching",
+"posts": 24844
+},
+"sunbeam": {
+"canonical": "sunbeam",
+"posts": 13584
+},
+"sundress": {
+"canonical": "sundress",
+"posts": 25358
+},
+"sunglasses": {
+"canonical": "sunglasses",
+"posts": 155117
+},
+"sunlight": {
+"canonical": "sunlight",
+"posts": 105012
+},
+"sunrise": {
+"canonical": "sunrise",
+"posts": 5172
+},
+"sunset": {
+"canonical": "sunset",
+"posts": 40586
+},
+"surprised": {
+"canonical": "surprised",
+"posts": 77174
+},
+"sweat": {
+"canonical": "sweat",
+"posts": 806757
+},
+"sweatdrop": {
+"canonical": "sweatdrop",
+"posts": 342089
+},
+"sweater": {
+"canonical": "sweater",
+"posts": 321250
+},
+"swept bangs": {
+"canonical": "swept bangs",
+"posts": 168226
+},
+"swimsuit": {
+"canonical": "swimsuit",
+"posts": 954075
+},
+"t-shirt": {
+"canonical": "t-shirt",
+"posts": 105366
+},
+"tank top": {
+"canonical": "tank top",
+"posts": 129388
+},
+"tareme": {
+"canonical": "tareme",
+"posts": 60137
+},
+"tears": {
+"canonical": "tears",
+"posts": 302828
+},
+"teeth": {
+"canonical": "teeth",
+"posts": 808329
+},
+"thick thighs": {
+"canonical": "thick thighs",
+"posts": 169010
+},
+"thighhighs": {
+"canonical": "thighhighs",
+"posts": 1584962
+},
+"three-quarter view": {
+"canonical": "three-quarter view",
+"posts": 0
+},
+"toes": {
+"canonical": "toes",
+"posts": 248898
+},
+"toned": {
+"canonical": "toned",
+"posts": 63675
+},
+"tongue": {
+"canonical": "tongue",
+"posts": 580269
+},
+"tongue out": {
+"canonical": "tongue out",
+"posts": 440683
+},
+"translucent": {
+"canonical": "translucent",
+"posts": 1075
+},
+"transparent background": {
+"canonical": "transparent background",
+"posts": 186031
+},
+"tree": {
+"canonical": "tree",
+"posts": 241843
+},
+"tsurime": {
+"canonical": "tsurime",
+"posts": 68202
+},
+"twin braids": {
+"canonical": "twin braids",
+"posts": 258036
+},
+"twintails": {
+"canonical": "twintails",
+"posts": 1278582
+},
+"twitter username": {
+"canonical": "twitter username",
+"posts": 458088
+},
+"two-tone background": {
+"canonical": "two-tone background",
+"posts": 67799
+},
+"two-tone hair": {
+"canonical": "two-tone hair",
+"posts": 422679
+},
+"umbrella": {
+"canonical": "umbrella",
+"posts": 124579
+},
+"underboob": {
+"canonical": "underboob",
+"posts": 131784
+},
+"upper body": {
+"canonical": "upper body",
+"posts": 1254571
+},
+"very long hair": {
+"canonical": "very long hair",
+"posts": 1476479
+},
+"very short hair": {
+"canonical": "very short hair",
+"posts": 41477
+},
+"walking": {
+"canonical": "walking",
+"posts": 56888
+},
+"wariza": {
+"canonical": "wariza",
+"posts": 112323
+},
+"water": {
+"canonical": "water",
+"posts": 300207
+},
+"watermark": {
+"canonical": "watermark",
+"posts": 260874
+},
+"waving": {
+"canonical": "waving",
+"posts": 42560
+},
+"wavy hair": {
+"canonical": "wavy hair",
+"posts": 155891
+},
+"wedding dress": {
+"canonical": "wedding dress",
+"posts": 31980
+},
+"wet clothes": {
+"canonical": "wet clothes",
+"posts": 63269
+},
+"wet hair": {
+"canonical": "wet hair",
+"posts": 21115
+},
+"white background": {
+"canonical": "white background",
+"posts": 2468207
+},
+"white blouse": {
+"canonical": "white blouse",
+"posts": 0
+},
+"white dress": {
+"canonical": "white dress",
+"posts": 478751
+},
+"white gloves": {
+"canonical": "white gloves",
+"posts": 461805
+},
+"white hair": {
+"canonical": "white hair",
+"posts": 1094536
+},
+"white shirt": {
+"canonical": "white shirt",
+"posts": 1494522
+},
+"white socks": {
+"canonical": "white socks",
+"posts": 236341
+},
+"white t-shirt": {
+"canonical": "white t-shirt",
+"posts": 0
+},
+"wide hips": {
+"canonical": "wide hips",
+"posts": 61401
+},
+"wide shot": {
+"canonical": "wide shot",
+"posts": 24951
+},
+"wide-eyed": {
+"canonical": "wide-eyed",
+"posts": 56285
+},
+"wind": {
+"canonical": "wind",
+"posts": 69870
+},
+"wink": {
+"canonical": "wink",
+"posts": 0
+},
+"witch hat": {
+"canonical": "witch hat",
+"posts": 142433
+},
+"worst quality": {
+"canonical": "worst quality",
+"posts": 0
+},
+"yawning": {
+"canonical": "yawning",
+"posts": 15049
+},
+"year 2024": {
+"canonical": "year 2024",
+"posts": 0
+},
+"year 2025": {
+"canonical": "year 2025",
+"posts": 0
+},
+"yellow eyes": {
+"canonical": "yellow eyes",
+"posts": 1071216
+},
+"yokozuwari": {
+"canonical": "yokozuwari",
+"posts": 26932
+},
+"yukata": {
+"canonical": "yukata",
+"posts": 33160
+},
+"\u203a_\u2039": {
+"canonical": "\u203a_\u2039",
+"posts": 0
+}
+}
+}

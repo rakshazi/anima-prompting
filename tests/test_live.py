@@ -42,7 +42,7 @@ class ShippedGraphSchema(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.info = comfy.http("GET", f"{BASE}/object_info", timeout=60)
-        cls.paths = sorted((ROOT / "assets").glob("*.json"))
+        cls.paths = sorted((ROOT / "assets").glob("anima-*.json"))
         names = options(cls.info["UNETLoader"]["input"]["required"]["unet_name"]) or []
         cls.unet_names = names
         anima = [name for name in names if "anima" in name.lower()]
@@ -99,7 +99,7 @@ class ShippedGraphSchema(unittest.TestCase):
 
 class OfflineGraphShape(unittest.TestCase):
     def test_every_link_lands_on_a_node(self):
-        for path in sorted((ROOT / "assets").glob("*.json")):
+        for path in sorted((ROOT / "assets").glob("anima-*.json")):
             graph = json.loads(path.read_text())
             for node_id, node in graph.items():
                 for name, value in node["inputs"].items():
