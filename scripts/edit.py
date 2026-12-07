@@ -36,18 +36,23 @@ def build_edit_graph(prompt, image, mask=None, denoise=None, negative=None, step
         graph[node_id] = {"class_type": "LoraLoaderModelOnly",
                           "inputs": {"model": model, "lora_name": name, "strength_model": strength}}
         model = [node_id, 0]
+    latent = ["9", 0]
     if mask:
         graph["7"] = {"class_type": "LoadImage", "inputs": {"image": mask}}
         graph["8"] = {"class_type": "ImageToMask", "inputs": {"image": ["7", 0], "channel": "red"}}
-        graph["9"] = {"class_type": "VAEEncodeForInpaint",
-                      "inputs": {"pixels": ["6", 0], "vae": ["3", 0], "mask": ["8", 0],
-                                 "grow_mask_by": grow_mask_by}}
+        graph["9"] = {"class_type": "VAEEncode",
+                      "inputs": {"pixels": ["6", 0], "vae": ["3", 0]}}
+        # VAEEncodeForInpaint fills the hole but does not keep the sampler inside it, so at
+        # denoise 1.0 the whole frame gets redrawn. The noise mask is what limits the pass.
+        graph["13"] = {"class_type": "SetLatentNoiseMask",
+                       "inputs": {"samples": latent, "mask": ["8", 0]}}
+        latent = ["13", 0]
     else:
         graph["9"] = {"class_type": "VAEEncode", "inputs": {"pixels": ["6", 0], "vae": ["3", 0]}}
     graph["10"] = {"class_type": "KSampler",
                    "inputs": {"seed": seed, "steps": steps, "cfg": cfg, "sampler_name": sampler,
                               "scheduler": scheduler, "denoise": denoise, "model": model,
-                              "positive": ["4", 0], "negative": ["5", 0], "latent_image": ["9", 0]}}
+                              "positive": ["4", 0], "negative": ["5", 0], "latent_image": latent}}
     graph["11"] = {"class_type": "VAEDecode", "inputs": {"samples": ["10", 0], "vae": ["3", 0]}}
     graph["12"] = {"class_type": "SaveImage",
                    "inputs": {"filename_prefix": prefix, "images": ["11", 0]}}

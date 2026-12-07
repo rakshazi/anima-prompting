@@ -195,10 +195,15 @@ class EditGraphTests(unittest.TestCase):
         graph = edit.build_edit_graph("1girl, closed eyes", "frame.png", mask="mask.png")
         self.assertEqual(graph["8"]["class_type"], "ImageToMask")
         self.assertEqual(graph["8"]["inputs"]["channel"], "red")
-        self.assertEqual(graph["9"]["class_type"], "VAEEncodeForInpaint")
-        self.assertEqual(graph["9"]["inputs"]["mask"], ["8", 0])
-        self.assertEqual(graph["9"]["inputs"]["grow_mask_by"], 6)
         self.assertEqual(graph["10"]["inputs"]["denoise"], 1.0)
+
+    def test_inpaint_graph_limits_the_pass_to_the_mask(self):
+        # without the noise mask the sampler redraws the whole frame at denoise 1.0
+        graph = edit.build_edit_graph("1girl, closed eyes", "frame.png", mask="mask.png")
+        self.assertEqual(graph["13"]["class_type"], "SetLatentNoiseMask")
+        self.assertEqual(graph["13"]["inputs"]["mask"], ["8", 0])
+        self.assertEqual(graph["13"]["inputs"]["samples"], ["9", 0])
+        self.assertEqual(graph["10"]["inputs"]["latent_image"], ["13", 0])
 
     def test_edit_lora_uses_the_model_branch_only(self):
         graph = edit.build_edit_graph("1girl", "frame.png", loras=["style.safetensors:0.8"])
@@ -513,6 +518,25 @@ class CheckPromptTests(unittest.TestCase):
         self.assertIn("simple background", out)
         code, _ = self.run_check(prompt, ("--strict",))
         self.assertEqual(code, 1)
+
+    def test_a_crop_beside_legwear_is_a_second_view(self):
+        code, out = self.run_check(
+            "score_7, safe, 1girl, solo, white hair, head and shoulders, bust portrait, "
+            "black thighhighs, white background")
+        self.assertEqual(code, 0)
+        self.assertIn("outside the crop", out)
+
+    def test_a_bubble_is_a_second_drawing(self):
+        code, out = self.run_check(
+            "score_7, safe, 1girl, solo, white hair, smile, thought bubble, white background")
+        self.assertEqual(code, 0)
+        self.assertIn("second character", out)
+
+    def test_a_comic_may_have_panes(self):
+        code, out = self.run_check(
+            "score_7, safe, 1girl, solo, white hair, 4koma, comic, four panels, white background")
+        self.assertEqual(code, 0)
+        self.assertNotIn("second character", out)
 
     def test_escaped_names_weights_and_emotes_pass(self):
         code, out = self.run_check(

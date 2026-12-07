@@ -18,7 +18,7 @@ compatibility: >-
   webp and contact-sheet helpers. Reading a frame needs a client that can display images; a text-only client reports
   the path and says the frame was not judged.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: rakshazi
   source: https://github.com/rakshazi/anima-prompting
   tested-on: >-
@@ -46,6 +46,7 @@ Use it for characters, scenes, styles, posters, comics and adult work. It will n
 - **The encoder is small and literal.** One visible fact per clause, plain nouns, names in place of pronouns. An occluded detail that you describe will be drawn.
 - **Identity lives in the character tag, and a written feature wins over a bare name.** `hatsune miku, vocaloid` alone draws Miku on five seeds out of five. Add her real features and nothing changes; add `blonde hair, short hair` and five frames out of five are a blonde stranger. Name the canon costume as well and the name holds, with only the hair moving. Name her in prose for placement, and keep her canon features out of the prompt unless the user asks for a change or two named characters compete; read [Character identity](references/core.md#character-identity) before changing a feature.
 - **Mood words are style instructions.** `dramatic volumetric lighting` repainted a named white blouse gold on 5 of 5 seeds; read [Prose for the 0.6B encoder](references/core.md#prose-for-the-06b-encoder) when a mood word creeps in.
+- **A hidden or conflicting detail becomes canvas.** A bust portrait that names legwear, a plain background beside a desk, or a thought bubble each came back as a character sheet with two or three copies of her, on 12 of 161 frames. Cut the clause that the crop cannot show; read [One figure per frame](references/composition.md#one-figure-per-frame).
 - **Length is cheap, binding is not.** A twelve-sentence caveman paragraph landed every fact with the right owner across five seeds in a cafe scene with two girls and fifteen facts. A same-length tag list delivered the items and swapped the hair and the outfits. Nouns go in tags, ownership goes in sentences; read [Prose for the 0.6B encoder](references/core.md#prose-for-the-06b-encoder) before writing the prose block.
 - **A tag is only a tag when the dataset taught it.** Post count is the exposure: `grey hair` has 1,074,620 posts, `silver hair` none, so a prompt that needs silver hair wants the first. [Tag strength](references/core.md#tag-strength).
 - **At CFG 1 the negative branch is dead.** Turbo has no guidance term, so the negative is multiplied by zero. The same prompt with and without a negative produced pixel-identical files. Every fix goes in the positive at Turbo settings; above CFG 1 the negative comes alive.
@@ -139,6 +140,8 @@ On 1.2 the release note drops the quality prefix and the score tag. Add `anime c
 The scripts in `scripts/` take `--help`: `render.py` (a scene list or a sweep), `edit.py` (img2img, masked edit), `comfy.py` (health, queue, fetch), `taglookup.py` (a tag, `--audit`, `--both`), `contact_sheet.py`, `snapshot_schema.py`. The data files live in `assets/`.
 
 The table that maps a kind of brief to its file and section is [the brief-to-route table](references/routes.md); read it when the brief's class is unclear.
+
+A batch that plays in sequence, such as a blink beside an idle or a mouth opening while text streams, has its own rules: the frame may not move outside the changed band, the technique depends on what the change moves, and a base defect multiplies into every variant. Read [references/frame-sets.md](references/frame-sets.md) before building a set. It also covers the two post-processing traps that look like model failures: a composition that fills the floor by repeating its last row stretches whatever sat there into stripes, and the model pins her ears to the top edge, which only an outpainted strip of canvas recovers.
 
 ## Routes
 

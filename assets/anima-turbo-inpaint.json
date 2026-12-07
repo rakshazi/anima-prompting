@@ -62,7 +62,7 @@
   }
  },
  "9": {
-  "class_type": "VAEEncodeForInpaint",
+  "class_type": "VAEEncode",
   "inputs": {
    "pixels": [
     "6",
@@ -71,12 +71,20 @@
    "vae": [
     "3",
     0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "SetLatentNoiseMask",
+  "inputs": {
+   "samples": [
+    "9",
+    0
    ],
    "mask": [
     "8",
     0
-   ],
-   "grow_mask_by": 6
+   ]
   }
  },
  "10": {
@@ -101,7 +109,7 @@
     0
    ],
    "latent_image": [
-    "9",
+    "13",
     0
    ]
   }

@@ -27,19 +27,30 @@ Twelve nodes. The mask branch is the only difference from a render.
 | 6 | `LoadImage` | the uploaded source frame |
 | 7 | `LoadImage` | the uploaded mask, inpaint only |
 | 8 | `ImageToMask` | `channel: red`, inpaint only |
-| 9 | `VAEEncode` or `VAEEncodeForInpaint` | pixels from 6, VAE from 3; inpaint adds the mask and `grow_mask_by` |
-| 10 | `KSampler` | `denoise` is the edit strength; model from 1 or the LoRA chain |
+| 9 | `VAEEncode` | pixels from 6, VAE from 3 |
+| 13 | `SetLatentNoiseMask` | samples from 9, mask from 8; inpaint only, and this is what limits the pass |
+| 10 | `KSampler` | `denoise` is the edit strength; model from 1 or the LoRA chain; latent from 9, or from 13 when inpaint |
 | 11 | `VAEDecode` | samples from 10 |
 | 12 | `SaveImage` | prefix and the decoded image |
 
 The source image is uploaded with `POST /upload/image` and passed to `LoadImage` by the name the server returns. The mask takes the same route.
+
+## Inpaint or img2img
+
+The two modes fail differently, and the choice is not a matter of taste. A masked band fits a small stylized change on a frame that must not move; an expression that moves several features at once wants a whole-frame pass. The measured table, with the denoise for each case, is [the technique table](frame-sets.md#a-derive-is-the-same-frame-with-one-band-repainted) in the frame-set reference; read it before editing a face.
+
+Three things that went wrong, measured on a set of 93 expression frames:
+
+1. **A band narrower than the feature always smears.** A mouth mask that ends on the lower lip blends the new mouth into the old one. A wide open mouth with a tongue needs a band from the nose to the chin and nearly the full face width, and it still came back as a black blob at denoise 1.0.
+2. **Denoise 1.0 inside a band invents the band from noise.** At 1.0 the mouth grew past the face and the chin lost its line. 0.7 keeps the source and still moves the shape. The mask does not make 1.0 safe, it only decides where the invention happens.
+3. **Re-framing a patch that never moved is what destroyed the faces.** A face detector run again on the changed frame returns a box up to 6% different, and a masked inpaint is already in place, so scaling the patch onto that box smears the lips and the jaw. A patch belongs to its frame when every pixel outside the mask is identical, and that is the test to run before aligning anything.
 
 ## Wiring rules
 
 1. **img2img keeps the layout; denoise sets the freedom.** At 0.6 the pose, dress and background held and the hair and eyes changed. At 0.35 expect a tint; at 0.8 expect a new frame. Move in 0.05 steps.
 2. **Inpaint uses the mask, and the mask is an image.** White repaints, black keeps. `ImageToMask` reads the red channel, so a grayscale PNG works and an alpha channel is ignored. The mask must be the same pixel size as the frame.
 3. **`grow_mask_by` 6 is the tested value.** It expands the repaint area by six pixels and hides the seam. 0 can leave a ring; 16 softens the join and eats more of the neighbourhood.
-4. **Denoise 1.0 for inpaint.** The mask already limits the change; a lower value blends the old pixels back and can ghost the old feature.
+4. **Denoise 1.0 for inpaint, and the noise mask is what makes it safe.** `VAEEncodeForInpaint` only fills the hole: it does not keep the sampler inside the mask, so at denoise 1.0 the whole frame is redrawn and the result is a new picture with the mask's shape bleeding through. `SetLatentNoiseMask` between the encode and the sampler is the node that holds the untouched pixels. Measure it, do not trust the eye: an inpaint that changed 9% of a frame under a 5% mask is correct, one that changed 60% of it ignored the mask.
 5. **The prompt describes the final frame, not only the change.** Keep the identity tags and name the anchors that must survive. `black hair, red eyes` beside the original `white dress` kept the dress; a prompt with only the new colours let the neckline drift.
 6. **The same CFG rule holds.** At CFG 1 the negative branch is inert, so put corrections in the positive. Above CFG 1 the edit can burn the frame faster than a render because the source pixels are already detailed.
 7. **The edit inherits the source size.** Both edges must be divisible by 16 and at least 256; the model card's 512 to 1536 range still applies. Resize before the upload when the frame is outside it.

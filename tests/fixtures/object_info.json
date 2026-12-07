@@ -169,6 +169,13 @@
    "filename_prefix"
   ]
  },
+ "SetLatentNoiseMask": {
+  "optional": [],
+  "required": [
+   "samples",
+   "mask"
+  ]
+ },
  "UNETLoader": {
   "enums": {
    "weight_dtype": [
@@ -196,15 +203,6 @@
   "required": [
    "pixels",
    "vae"
-  ]
- },
- "VAEEncodeForInpaint": {
-  "optional": [],
-  "required": [
-   "pixels",
-   "vae",
-   "mask",
-   "grow_mask_by"
   ]
  },
  "VAELoader": {

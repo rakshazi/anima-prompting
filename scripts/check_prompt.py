@@ -20,6 +20,15 @@ LOCATIONS = (
     "beach", "garden", "park", "library", "cafe", "shop", "station", "temple", "ruins",
     "field", "mountain", "ocean", "lake", "river", "alley",
 )
+# a crop and a garment the crop hides are a contradiction, and the model resolves it by adding canvas
+CROPS = ("head and shoulders", "bust portrait", "upper body", "portrait", "close-up",
+         "face focus", "cowboy shot")
+LOWER_BODY = ("thighhighs", "thigh highs", "pantyhose", "miniskirt", "pleated skirt", "zettai ryouiki",
+              "shoes", "boots", "feet", "bare legs", "kneesocks", "garter belt", "panties", "shorts")
+PANES = ("thought bubble", "speech bubble", "split screen", "multiple views", "two views",
+         "three views", "character sheet", "expression sheet", "reference sheet")
+FURNITURE = ("desk", "table", "chair", "bed", "sofa", "couch", "shelf", "monitor", "computer",
+             "terminal", "window", "door", "floor")
 ASPIRATIONAL = re.compile(r"\b(highly detailed|ultra[- ]detailed|intricate details|8k|4k)\b")
 BLOAT = re.compile(r"\b(award[- ]winning|trending on artstation|professional photography|hyper[- ]detailed|"
                    r"breathtaking|stunning|masterful|volumetric (?:lighting|fog)|soft bokeh|perfect anatomy)\b", re.I)
@@ -104,8 +113,24 @@ def check(text, character=""):
     if re.search(r"\b(girl|boy|woman|man|character)s?\b", body) and not counts:
         notes.append("no count tag; add `1girl`, `1boy`, `2girls` or the count that matches")
 
-    if "simple background" in body and any(word in body for word in LOCATIONS):
-        notes.append("`simple background` beside a location; the tag can win and empty the frame")
+    plain = next((tag for tag in ("simple background", "white background", "plain background")
+                  if tag in body), "")
+    if plain:
+        beside = [word for word in FURNITURE if word in body] + [word for word in LOCATIONS if word in body]
+        if beside:
+            notes.append(f"`{plain}` beside {', '.join(beside)}; "
+                         "that pair draws a room, and a room draws a second panel")
+
+    crop = [word for word in CROPS if word in body]
+    lower = [word for word in LOWER_BODY if word in body]
+    if crop and lower and "full body" not in body:
+        notes.append(f"{crop[0]} beside {lower[0]}; the garment is outside the crop, so the model "
+                     "draws a second full-body view to show it")
+
+    pane = [word for word in PANES if word in body]
+    if pane and "comic" not in body and "4koma" not in body:
+        notes.append(f"`{pane[0]}` is a container; it gets filled with a second drawing of her, "
+                     "which counts as a second character")
 
     leftover = ESCAPED.sub("", WEIGHT.sub("", body))
     if "(" in leftover or ")" in leftover:

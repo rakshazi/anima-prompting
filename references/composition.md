@@ -108,6 +108,34 @@ When a character prompt keeps returning a plain ground, add a location and one a
 
 **A bare location tag can lose.** The three-girl and four-girl sweeps on Base carried `park, standing` in the tag block, with four to five identity sentences after it, and every frame out of ten came back on a white void. The location noun starts the frame, and the anchors plus the depth sentence are what make it appear; a tag alone beside a heavy character block did nothing on 10 of 10 seeds.
 
+## One figure per frame
+
+A bust portrait of one girl came back as a character sheet, two or three copies of her on one canvas, on 12 of 161 frames of a generated set. Every one traced back to a clause that asked for something the crop cannot show, and the model resolved the conflict by drawing a second view.
+
+| What was in the prompt | What came back |
+|---|---|
+| `head and shoulders, bust portrait` beside `black pleated miniskirt, black thighhighs, zettai ryouiki` | the bust, plus a small full-body view so the legwear could appear |
+| a plain background beside `desk, chair, keyboard` | a room, then a second panel to show it from another angle |
+| `thought bubble` | a small second her inside the bubble, which counts as a second face |
+| `drumming fingers, hand on chin` beside `head and shoulders, long shot` | two views, one per hand action |
+| `face upper third, bust middle, hips lower half` | a vertical three-panel layout, because that is what the words describe |
+
+Measured on the fix: `solo focus, upper body` alone held on one of three frames that still failed, a wider framing held on another, and removing the contradicting clause held on all of them. The clause was the cause, so cutting the clause was the fix.
+
+The rules that removed all 15:
+
+1. **Name only the outfit the shot shows.** A hidden detail gets drawn, and an outfit part outside the crop is a request for a wider crop.
+2. **No furniture or scenery beside a plain background.** `white background` and a desk are a contradiction, and the model resolves contradictions by adding canvas.
+3. **No bubble, panel or collage tags** unless the frame is a comic. A thought bubble is a container, and the model fills it with a second drawing of her.
+4. **One framing anchor and at most two hand actions.** Two framing tags let the model satisfy both by drawing two frames; a third hand action has no room in one pose.
+5. **No layout in words.** `face upper third, bust middle, hips lower half` is a panel grid spelled out in tags.
+
+`solo focus` helps and does not fix the cause. On the 15 frames it held on some and not others; the contradiction was the cause and cutting it was the fix.
+
+## The camera answers to the gag
+
+The camera is part of the character's staging, so it is fixed across a set, with an exception for the take whose punchline sits below the waist. A skirt lift, a panty flash, a garter or a thigh gap cannot exist under a camera that looks down at her from above, and the frame will either hide the gag behind the skirt or break the perspective to show it. Give that one take its own camera (`from front, eye level` with a `cowboy shot`) and say why in the scene, so the next pass does not "fix" it back.
+
 ## Character design sheets
 
 The tested prompt:
